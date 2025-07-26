@@ -1,0 +1,91 @@
+'use client'
+
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { TProductSize } from "@/drizzle/schema/product/product-sizes";
+import { toast, ToastContainer } from "react-toastify";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import 'react-toastify/dist/ReactToastify.css';
+import { Input } from "@/components/ui/input";
+import { useRouter } from 'next/navigation';
+import { useForm } from "react-hook-form";
+import { z } from "zod"
+
+
+const sizeSchema = z.object({
+    name: z.string()
+        .min(1, "Le nom est requis.")
+        .max(255, "Le nom ne peut pas dépasser 255 caractères."),
+});
+
+
+export default function CreateForm({size}:{
+    size?: TProductSize
+}){
+
+    const router = useRouter();
+    const form = useForm<z.infer<typeof sizeSchema>>({
+        resolver: zodResolver(sizeSchema),
+        defaultValues: {
+            name: size?.name || "",
+        },
+    });
+
+    async function onSubmit(values: z.infer<typeof sizeSchema>) {
+        const formData = new FormData();
+        formData.append('name', values.name);
+
+        try {
+            const url = size 
+                ? `/api/sizes/${size.id}`
+                : '/api/sizes';
+            
+            const method = size ? 'PUT' : 'POST';
+            
+            const response = await fetch(url, {
+                method,
+                body: formData,
+            });
+            if (response.ok) {
+                const result = await response.json();
+                console.log("🚀 ~ onSubmit ~ result:", result)
+                toast.success(
+                    size 
+                        ? 'La couleur a été mise à jour avec succès'
+                        : 'La couleur a été créée avec succès'
+                );
+                if (!size) {
+                    form.reset();
+                }
+                router.push('/managingCenter/dashboard/sizes');
+                router.refresh(); 
+            }
+        } catch (error) {
+            toast.error('Une erreur est survenue');
+            console.error('Error submitting form:', error);
+        }
+    }
+
+
+    return(
+        <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 w-full">
+                <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Nom de la taille</FormLabel>
+                            <FormControl>
+                                <Input placeholder="Nom de la taille" {...field} />
+                            </FormControl>
+                            <FormMessage/>
+                        </FormItem>
+                    )}
+                />
+                <Button className="cursor-pointer" type="submit">{!size ? "Créer" : "Modifier"}</Button>
+                <ToastContainer/>
+            </form>
+        </Form>
+    )
+}

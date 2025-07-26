@@ -1,0 +1,45 @@
+import { db } from "@/drizzle/db";
+import { getProductById } from "@/lib/db/products";
+import CreateForm from "@/ui/dashboard/products/create-form";
+import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
+
+export default async function page(props: { 
+    params: Promise<{ id: string }>
+}){
+    const params = await props.params;
+    const id = params?.id || '';
+    const brands = await db.query.productBrands.findMany();
+    const categories = await db.query.productCategories.findMany();
+    const sizes = await db.query.productSizes.findMany();
+    const colors = await db.query.productColors.findMany();
+    const discounts = await db.query.productDiscounts.findMany({
+        where: (discount, {eq}) => eq(discount.isActivated, true)
+    })
+    const product = await getProductById(id);
+
+    return(
+        <section>
+            <div>
+                <Breadcrumb breadcrumbs={[
+                    {
+                        label: 'Produits',
+                        href: '/managingCenter/dashboard/products'
+                    },
+                    {
+                        label: 'Modifier un produit',
+                        href: `/managingCenter/dashboard/products/${id}/edit`,
+                        active: true,
+                    }
+                ]}/>
+            </div>
+            <CreateForm 
+                product={product} 
+                brands={brands}
+                categories={categories}
+                colors={colors}
+                sizes={sizes}
+                discounts={discounts}
+            />
+        </section>
+    )
+}
