@@ -140,7 +140,7 @@ export default function ProductDetails(props: {
     };
 
     return (
-        <div className="flex flex-col gap-5 sm:py-8">
+        <div className="flex flex-col gap-5 sm:py-1">
 
             <h1 className="text-3xl font-bold">{product.name}</h1>
 

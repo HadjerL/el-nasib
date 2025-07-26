@@ -65,7 +65,7 @@ export default function ProductDetailSection(props: { product: TProductWithAll }
                                         width={200}
                                         height={300}
                                         alt={`${product?.name} img ${index}`}
-                                        className={`sm:aspect-3/5 object-cover  cursor-pointer border h-24 sm:h-auto ${
+                                        className={`sm:aspect-3/4 object-cover  cursor-pointer border h-24 sm:h-auto ${
                                             image.isActive ? 'border-[var(--text)]' : 'border-transparent'
                                         } ${image.isActive ? '' : 'grayscale'}`}
                                         onClick={() => handleActive(index, setImages)}
@@ -80,7 +80,7 @@ export default function ProductDetailSection(props: { product: TProductWithAll }
                                         width={800}
                                         height={1200}
                                         alt={`${product?.name} main`}
-                                        className="aspect-3/5 object-cover border border-[var(--text)]"
+                                        className="aspect-3/4 object-cover border border-[var(--text)]"
                                     />
                                 )}
                             </div>

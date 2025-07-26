@@ -39,10 +39,10 @@ export default function CategoryCard(props:{
                             width={1280}
                             height={853}
                             alt={`${category.name} category`}
-                            className="aspect-1280/853 object-cover"
+                            className="aspect-4/3 object-cover"
                         />
                     ): (
-                        <div className="aspect-1280/853 bg-gray-200 flex items-center justify-center">
+                        <div className="aspect-4/3 bg-gray-200 flex items-center justify-center">
                             <span className="text-gray-500 text-center">Aucune image disponible</span>
                         </div>
                     )

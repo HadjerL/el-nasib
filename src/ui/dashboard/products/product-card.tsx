@@ -98,10 +98,10 @@ export default function ProductCard(props:{
                             width={853}
                             height={1280}
                             alt={`${product?.name ?? ''} product`}
-                            className="aspect-2/3 object-cover"
+                            className="aspect-3/4 object-cover"
                         />
                     ) : (
-                        <div className="aspect-853/1280 text-center text-gray-300 flex justify-center items-center">
+                        <div className="aspect-3/4 text-center text-gray-300 flex justify-center items-center">
                             <p>Aucune image est insérée</p>
                         </div>
                     )
