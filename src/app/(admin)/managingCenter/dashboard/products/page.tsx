@@ -1,7 +1,21 @@
 import { CreateButton } from "@/ui/dashboard/common/buttons";
 import Search from "@/ui/dashboard/common/search";
 import ProductGrid from "@/ui/dashboard/products/products-grid";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+export const revalidate = 60;
+export const metadata: Metadata ={
+    title: 'Gestion des produits',
+    description: 'Gérez les produits disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des produits | Tableau de bord',
+        description: 'Gérez les produits disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/products',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     searchParams?: Promise<{

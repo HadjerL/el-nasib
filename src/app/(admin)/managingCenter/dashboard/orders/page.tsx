@@ -7,6 +7,21 @@ import { desc } from "drizzle-orm";
 import { db } from "@/drizzle/db";
 import StatusFilter from "@/ui/dashboard/orders/status-filter";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const revalidate = 60;
+export const metadata: Metadata = {
+    title: 'Gestion des commandes',
+    description: 'Gérez les commandes des clients sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des commandes | Tableau de bord',
+        description: 'Gérez les commandes des clients sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/orders',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
+
 
 export default async function page(
     props: { 

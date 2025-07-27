@@ -2,6 +2,19 @@ export const revalidate = 60;
 
 import { db } from "@/drizzle/db"
 import CategoriesGrid from "@/ui/categories/categories-grid"
+import { Metadata } from "next";
+
+export const metadata : Metadata = {
+    title: 'فئات النصيب',
+    description: 'تصفح الفئات المتنوعة للملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+    openGraph: {
+        title: 'فئات النصيب | موقع النصيب',
+        description: 'تصفح الفئات المتنوعة للملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+        url: 'https://annassib.com/categories',
+        siteName: 'النصيب',
+        locale: 'ar_DZ',
+    },
+}
 
 export default async function page(){
     const categories = await db.query.productCategories.findMany()

@@ -1,7 +1,21 @@
 import CategoryGrid from "@/ui/dashboard/categories/category-grid";
 import { CreateButton } from "@/ui/dashboard/common/buttons";
 import Search from "@/ui/dashboard/common/search";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+export const revalidate = 60;
+export const metadta: Metadata = {
+    title: 'Gestion des catégories',
+    description: 'Gérez les catégories de produits disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des catégories | Tableau de bord',
+        description: 'Gérez les catégories de produits disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/categories',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     searchParams?: Promise<{

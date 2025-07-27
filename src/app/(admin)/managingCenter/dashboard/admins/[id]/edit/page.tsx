@@ -1,6 +1,19 @@
 import { db } from "@/drizzle/db";
 import { UpdateForm } from "@/ui/dashboard/admins/update-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: 'Modifier un modérateur',
+    description: 'Modifiez les informations d\'un modérateur existant pour gérer les activités sur le site En Nasib.',
+    openGraph: {
+        title: 'Modifier un modérateur | Tableau de bord',
+        description: 'Modifiez les informations d\'un modérateur existant pour gérer les activités sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/admins/edit',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     params: Promise<{ id: string }>

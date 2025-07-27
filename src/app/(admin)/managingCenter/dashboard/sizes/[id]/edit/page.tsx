@@ -2,6 +2,18 @@ import { db } from "@/drizzle/db";
 import CreateForm from "@/ui/dashboard/sizes/create-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
 
+export const metadata = {
+    title: 'Modifier une taille',
+    description: 'Modifiez les détails d\'une taille existante pour les vêtements disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Modifier une taille | Tableau de bord',
+        description: 'Modifiez les détails d\'une taille existante pour les vêtements disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/sizes/edit',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
+
 export default async function page(props: { 
     params: Promise<{ id: string }>
 }){

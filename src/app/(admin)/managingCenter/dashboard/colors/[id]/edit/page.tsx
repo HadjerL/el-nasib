@@ -2,6 +2,8 @@ import { db } from "@/drizzle/db";
 import CreateForm from "@/ui/dashboard/colors/create-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
 
+
+
 export default async function page(props: { 
     params: Promise<{ id: string }> 
 }){

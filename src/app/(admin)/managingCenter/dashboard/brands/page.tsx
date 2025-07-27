@@ -1,7 +1,21 @@
 import BrandGrid from "@/ui/dashboard/brands/brand-grid";
 import { CreateButton } from "@/ui/dashboard/common/buttons";
 import Search from "@/ui/dashboard/common/search";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+export const revalidate = 60;
+export const metadata: Metadata = {
+    title: 'Gestion des marques',
+    description: 'Gérez les marques disponibles pour les produits sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des marques | Tableau de bord',
+        description: 'Gérez les marques disponibles pour les produits sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/brands',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     searchParams?: Promise<{

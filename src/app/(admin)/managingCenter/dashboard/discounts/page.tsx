@@ -2,6 +2,21 @@ import DiscountGrid from "@/ui/dashboard/discounts/dicount-grid";
 import { CreateButton } from "@/ui/dashboard/common/buttons";
 import Search from "@/ui/dashboard/common/search";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const revalidate = 60;
+export const metadata: Metadata = {
+    title: 'Gestion des promotions',
+    description: 'Gérez les promotions disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des promotions | Tableau de bord',
+        description: 'Gérez les promotions disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/discounts',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
+
 
 export default async function page(props: { 
     searchParams?: Promise<{

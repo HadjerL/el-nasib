@@ -1,6 +1,19 @@
 import { db } from "@/drizzle/db";
 import CreateForm from "@/ui/dashboard/discounts/create-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: 'Modifier une promotion',
+    description: 'Modifiez les détails d\'une promotion existante pour les produits disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Modifier une promotion | Tableau de bord',
+        description: 'Modifiez les détails d\'une promotion existante pour les produits disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/discounts/edit',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     params: Promise<{ id: string }>

@@ -2,6 +2,21 @@ import { CreateButton } from "@/ui/dashboard/common/buttons";
 import SizeGrid from "@/ui/dashboard/sizes/size-grid";
 import Search from "@/ui/dashboard/common/search";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+export const revalidate = 60;
+
+export const metadata : Metadata = {
+    title: 'Gestion des tailles',
+    description: 'Gérez les tailles de vêtements disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Gestion des tailles | Tableau de bord',
+        description: 'Gérez les tailles de vêtements disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/sizes',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     searchParams?: Promise<{

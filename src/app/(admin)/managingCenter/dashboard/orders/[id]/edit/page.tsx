@@ -2,6 +2,19 @@ import { db } from "@/drizzle/db";
 import { getProductsWithImages } from "@/lib/db/products";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
 import CreateForm from "@/ui/dashboard/orders/create-form";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+    title: 'Modifier une commande',
+    description: 'Modifiez les détails d\'une commande existante pour les vêtements disponibles sur le site En Nasib.',
+    openGraph: {
+        title: 'Modifier une commande | Tableau de bord',
+        description: 'Modifiez les détails d\'une commande existante pour les vêtements disponibles sur le site En Nasib.',
+        url: 'https://annassib.com/managingCenter/dashboard/orders/edit',
+        siteName: 'النصيب',
+        locale: 'fr_FR',
+    },
+}
 
 export default async function page(props: { 
     params: Promise<{ id: string }>

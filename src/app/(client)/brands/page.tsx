@@ -2,6 +2,19 @@ export const revalidate = 60;
 
 import { db } from "@/drizzle/db";
 import BrandGrid from "@/ui/brands/brand-grid";
+import { Metadata } from "next";
+
+export const metadata : Metadata = {
+    title: 'العلامات التجارية للنصيب',
+    description: 'تصفح العلامات التجارية المتنوعة للملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+    openGraph: {
+        title: 'العلامات التجارية للنصيب | موقع النصيب',
+        description: 'تصفح العلامات التجارية المتنوعة للملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+        url: 'https://annassib.com/brands',
+        siteName: 'النصيب',
+        locale: 'ar_DZ',
+    },
+}
 
 export default async function page(){
     const brands = await db.query.productBrands.findMany()

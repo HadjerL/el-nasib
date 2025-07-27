@@ -4,7 +4,20 @@ import { getProductPages } from "@/lib/db/products";
 import ProductCard from "@/ui/products/product-card";
 import Filter from "@/ui/search/filter";
 import Pagination from "@/ui/search/pagination";
+import type { Metadata } from 'next'
 import { Suspense } from "react";
+
+export const metadata: Metadata = {
+    title: 'منتجات النصيب',
+    description: 'تصفح منتجات الملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+    openGraph: {
+        title: 'منتجات النصيب | موقع النصيب',
+        description: 'تصفح منتجات الملابس الإسلامية والمحتشمة المتوفرة في موقع النصيب.',
+        url: 'https://annassib.com/products',
+        siteName: 'النصيب',
+        locale: 'ar_DZ',
+    },
+};
 
 export default async function page(props: { 
     searchParams?: Promise<{

@@ -7,6 +7,22 @@ import { columns } from "@/ui/dashboard/users/user-columns";
 import { TWilaya } from "@/drizzle/schema/order/wilaya";
 import { TCity } from "@/drizzle/schema/order/city";
 import { Suspense } from "react";
+import { Metadata } from "next";
+
+
+export const revalidate = 60;
+
+export const metadata : Metadata = {
+    title: 'Utilisateurs',
+    description: 'Gérez les utilisateurs de votre site depuis le panneau d\'administration.',
+    openGraph: {
+        title: 'Utilisateurs | Panneau d\'administration',
+        description: 'Gérez les utilisateurs de votre site depuis le panneau d\'administration.',
+        url: 'https://annassib.com/managingCenter/users',
+        siteName: 'النصيب',
+        locale: 'ar_DZ',
+    },
+}
 
 export interface UniqueUser {
     id: string;

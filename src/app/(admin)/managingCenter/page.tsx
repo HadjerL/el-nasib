@@ -1,5 +1,18 @@
 import AuthForm from "@/ui/dashboard/auth/auth-form";
+import { Metadata } from "next";
 import { Suspense } from "react";
+
+export const metadata : Metadata = {
+    title: "Connexion administrateur",
+    description: "Connectez-vous à votre compte administrateur sur le site En Nasib.",
+    openGraph: {
+        title: "Connexion administrateur | En Nasib",
+        description: "Connectez-vous à votre compte administrateur sur le site En Nasib.",
+        url: "https://annassib.com/managingCenter",
+        siteName: "En Nasib",
+        locale: "fr_FR",
+    },
+}
 
 export default function page(){
     return(

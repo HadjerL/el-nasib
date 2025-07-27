@@ -5,10 +5,11 @@ export default function AppLayout({
 }) {
     
     return (
-        <html lang="en">
-            <body className="max-w-screen overflow-x-hidden">
-                {children}
-            </body>
-        </html>
+        // <html lang="en">
+        //     <body className="max-w-screen overflow-x-hidden">
+        //         {children}
+        //     </body>
+        // </html>
+        <>{children}</>
     )
 }
