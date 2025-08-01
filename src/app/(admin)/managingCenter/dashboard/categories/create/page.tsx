@@ -2,7 +2,7 @@ import CreateForm from "@/ui/dashboard/categories/create-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
 import { Metadata } from "next";
 
-export const metadta: Metadata = {
+export const metadata: Metadata = {
     title: 'Créer une catégorie',
     description: 'Créez une nouvelle catégorie pour les produits disponibles sur le site En Nasib.',
     openGraph: {

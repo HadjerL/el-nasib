@@ -27,6 +27,10 @@ const config = {
         primary: "#1b1c1d",
         secondary: "#00a63e",
       },
+      borderColor: {
+        primary: "#1b1c1d",
+        secondary: "#00a63e",
+      },
     },
   },
   plugins: ["@tailwindcss/postcss"],

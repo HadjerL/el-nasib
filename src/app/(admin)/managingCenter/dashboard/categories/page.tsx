@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 
 export const revalidate = 60;
-export const metadta: Metadata = {
+export const metadata: Metadata = {
     title: 'Gestion des catégories',
     description: 'Gérez les catégories de produits disponibles sur le site En Nasib.',
     openGraph: {
