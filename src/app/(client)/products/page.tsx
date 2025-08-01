@@ -2,8 +2,12 @@ export const revalidate = 60;
 
 import { getProductPages } from "@/lib/db/products";
 import ProductCard from "@/ui/products/product-card";
+import ProductGrid from "@/ui/products/product-grid";
+import ProductGridSkeleton from "@/ui/products/product-grid-skeleton";
 import Filter from "@/ui/search/filter";
+import FilterSkeleton from "@/ui/search/filter-skelton";
 import Pagination from "@/ui/search/pagination";
+import PaginationSkeleton from "@/ui/search/pagination-skeleton";
 import type { Metadata } from 'next'
 import { Suspense } from "react";
 
@@ -83,7 +87,7 @@ export default async function page(props: {
                 {query ? `نتائج البحث عن "${query}"` : 'تصفح منتجاتنا'}
             </h1> 
             <div>
-                <Suspense>
+                <Suspense fallback={<FilterSkeleton />}>
                     <Filter 
                         minPrice={minPrice}
                         maxPrice={maxPrice}
@@ -92,25 +96,11 @@ export default async function page(props: {
                         sizes={sizes}
                     />
                 </Suspense>
-                <div className="w-screen grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 place-items-center p-6 sm:p-12 gap-5 sm:gap-12 border-t border-b">
-                    {searchedProducts.length > 0 ? (
-                        searchedProducts.map((product) => (
-                            <div key={product.id} className="w-full flex justify-center min-h-[32rem]">
-                                <ProductCard product={product} />
-                            </div>
-                        ))
-                    ) : (
-                        <div className="min-h-scree">
-                            <p className="col-span-4 text-center text-lg text-gray-600">
-                                {query 
-                                    ? 'عذرًا، لم يتم العثور على منتجات تطابق البحث.' 
-                                    : 'لا توجد منتجات متوفرة في الوقت الحالي.'}
-                            </p>
-                        </div>
-                    )}
-                </div>
+                <Suspense fallback={<ProductGridSkeleton />}>
+                    <ProductGrid query={query} searchedProducts={searchedProducts} />
+                </Suspense>
             </div>
-            <Suspense>
+            <Suspense fallback={<PaginationSkeleton />}>
                 <Pagination dir="rtl" totalPages={totalPages}/>
             </Suspense>
         </div>
