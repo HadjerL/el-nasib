@@ -33,9 +33,7 @@ export default async function page(props: {
 
     return (
         <div className="mt-14 sm:mt-22">
-            <Suspense fallback={<CarouselSkeleton/>}>
-                <ProductDetailSection product={product}/>
-            </Suspense>
+            <ProductDetailSection product={product}/>
             <SuggestionsSection product={product}/>
             <Suspense fallback={<CarouselSkeleton/>}>
                 <ProductSection/>
