@@ -54,7 +54,7 @@ export default function ProductDetailSection(props: { product: TProductWithAll }
                         <>
                             <div
                                 className="
-                                flex flex-row-reverse sm:flex-col-reverse gap-5 sm:max-h-[585px] sm:overflow-x-hidden
+                                flex flex-row-reverse sm:flex-col gap-5 sm:max-h-[585px] sm:overflow-x-hidden
                                 sm:overflow-y-scroll py-2 sm:py-0 sm:px-2 overflow-y-hidden overflow-x-scroll w-max-full
                                 "
                             >
