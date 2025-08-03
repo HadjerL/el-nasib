@@ -58,17 +58,25 @@ export default function OrderForm() {
         address: ''
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const [isLoadingWilayas, setIsLoadingWilayas] = useState(false);
+    const [isLoadingCities, setIsLoadingCities] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
 
     useEffect(() => {
         const fetchWilayas = async () => {
             try {
+                setIsLoadingWilayas(true);
                 const response = await fetch("/api/wilayas");
                 if (!response.ok) throw new Error("Failed to fetch wilayas.");
                 const data = await response.json();
                 setWilayas(data);
+                console.log(data);
             } catch (error) {
                 console.error("Error fetching wilayas:", error);
                 alert("تعذر تحميل قائمة الولايات. يرجى المحاولة لاحقًا.");
+            } finally {
+                setIsLoadingWilayas(false);
             }
         };
         fetchWilayas();
@@ -76,6 +84,7 @@ export default function OrderForm() {
 
     const handleWilayaChange = async (value: string) => {
         try {
+            setIsLoadingCities(true);
             setFormData({ ...formData, wilaya: value, city: '' });
             const response = await fetch(`/api/cities?wilayaCode=${value}`);
             if (!response.ok) throw new Error("Failed to fetch cities.");
@@ -84,6 +93,8 @@ export default function OrderForm() {
         } catch (error) {
             console.error("Error fetching cities:", error);
             toast.error("تعذر تحميل قائمة البلديات. يرجى المحاولة لاحقًا.")
+        } finally {
+            setIsLoadingCities(false);
         }
     };
 
@@ -93,6 +104,7 @@ export default function OrderForm() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsSubmitting(true);
         try {
             const formWithCart = { ...formData, cart };
             orderSchema.parse(formWithCart);
@@ -134,6 +146,8 @@ export default function OrderForm() {
                 console.error(error);
                 alert("حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.");
             }
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -199,13 +213,17 @@ export default function OrderForm() {
                                     label="الولاية"
                                     required
                                     name="wilaya"
-                                    options={[
-                                        { value: '', label: '_اختر ولايتك_' },
-                                        ...wilayas.map((wilaya) => ({
-                                            value: wilaya.wilayaCode,
-                                            label: `${wilaya.wilayaCode}- ${wilaya.wilayaName}`
-                                        }))
-                                    ]}
+                                    options={
+                                        isLoadingWilayas
+                                            ? [{ value: '', label: '...جارٍ التحميل' }]
+                                            : [
+                                                { value: '', label: '_اختر ولايتك_' },
+                                                ...wilayas.map((wilaya) => ({
+                                                    value: wilaya.wilayaCode,
+                                                    label: `${wilaya.wilayaCode}- ${wilaya.wilayaName}`
+                                                }))
+                                            ]
+                                    }
                                     value={formData.wilaya}
                                     handleWilayaChange={ handleWilayaChange }
                                     error={errors.wilaya}
@@ -215,13 +233,17 @@ export default function OrderForm() {
                                     label="البلدية"
                                     required
                                     name="city"
-                                    options={[
-                                        { value: '', label: '_اختر بلديتك_' },
-                                        ...communes.map((commune) => ({
-                                            value: commune.id,
-                                            label: commune.communeName
-                                        }))
-                                    ]}
+                                    options={
+                                        isLoadingCities
+                                            ? [{ value: '', label: '...جارٍ التحميل' }]
+                                            : [
+                                                { value: '', label: '_اختر بلديتك_' },
+                                                ...communes.map((commune) => ({
+                                                    value: commune.id,
+                                                    label: commune.communeName
+                                                }))
+                                            ]
+                                    }
                                     handleChange={handleInputChange}
                                     value={formData.city}
                                     error={errors.city}
@@ -239,14 +261,23 @@ export default function OrderForm() {
                             </fieldset>
                             <button
                                 type="submit"
-                                className="
-                                    flex flex-row-reverse gap-2 items-center rounded my-4 sm:my-8 cursor-pointer
-                                    justify-center text-center py-3 w-full bg-[var(--blue)] hover:bg-[var(--blue)]/90 text-[var(--light)]
-                                "
+                                disabled={isSubmitting}
+                                className={`
+                                    flex flex-row-reverse gap-2 items-center rounded my-4 sm:my-8 justify-center text-center py-3 w-full 
+                                    ${isSubmitting ? 'bg-[var(--blue)]/70 cursor-not-allowed' : 'cursor-pointer hover:bg-[var(--blue)]/90'} 
+                                    bg-[var(--blue)] text-[var(--light)]
+                                `}
                             >
-                                <p>إرسال الطلبية</p>
-                                <IoSend />
+                                {isSubmitting ? (
+                                    <span className="animate-pulse">...جاري الإرسال</span>
+                                ) : (
+                                    <>
+                                        <p>إرسال الطلبية</p>
+                                        <IoSend />
+                                    </>
+                                )}
                             </button>
+                            
                         </form>
                     </div>
                 )
