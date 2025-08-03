@@ -1,11 +1,12 @@
-export default function BrandSkeleton() {
+export default function BrandSkeleton({
+    text = "تصفح أبرز العلامات"
+}: {
+    text?: string;  
+}) {
     return (
         <section id="brands" className="flex flex-col gap-4">
             <div className="flex flex-row justify-between py-4 px-6 sm:px-16">
-                <h2 className="text-xl sm:text-2xl">تصفح أبرز العلامات</h2>
-                <div className="flex flex-row gap-2 sm:gap-3 underline items-center text-[var(--blue)]">
-                    <p className="text-sm sm:text-base">عرض الكل</p>
-                </div>
+                <h2 className="text-xl sm:text-2xl">{text}</h2>
             </div>
             <div className="grid gap-4 items-center px-6 sm:px-16 grid-cols-2 sm:grid-cols-3">
                 {[...Array(3)].map((_, i) => (

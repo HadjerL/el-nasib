@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import BrandSection from "@/ui/brands/brand-section";
 import CategoriesSection from "@/ui/categories/categories-sections";
-import CategoriesSkeleton from "@/ui/categories/categories-skeletion";
+import CategoriesSkeleton from "@/ui/categories/categories-skeleton";
 import ContactUs from "@/ui/contactus/contact-us-section";
 import WelcomeSection from "@/ui/home/welcome-section";
 import CarouselSkeleton from "@/ui/products/products-skeleton";

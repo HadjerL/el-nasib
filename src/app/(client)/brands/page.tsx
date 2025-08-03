@@ -2,7 +2,9 @@ export const revalidate = 60;
 
 import { db } from "@/drizzle/db";
 import BrandGrid from "@/ui/brands/brand-grid";
+import BrandSkeleton from "@/ui/brands/brand-skeleton";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata : Metadata = {
     title: 'العلامات التجارية للنصيب',
@@ -21,7 +23,9 @@ export default async function page(){
     return(
         <div className="mt-14 sm:mt-22 pb-8">
             <h2 className="text-xl sm:text-2xl p-4 sm:pb-16 sm:pt-8 sm:px-8">تصفح العلامات التجارية المتنوعة</h2>
-            <BrandGrid brands={brands}/>
+            <Suspense fallback={<BrandSkeleton text=""/>}>
+                <BrandGrid brands={brands}/>
+            </Suspense>
         </div>
     )
 }

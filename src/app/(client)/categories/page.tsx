@@ -2,7 +2,9 @@ export const revalidate = 60;
 
 import { db } from "@/drizzle/db"
 import CategoriesGrid from "@/ui/categories/categories-grid"
+import CategoriesSkeleton from "@/ui/categories/categories-skeleton";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata : Metadata = {
     title: 'فئات النصيب',
@@ -21,7 +23,9 @@ export default async function page(){
     return(
         <div className="mt-14 sm:mt-22">
             <h2 className="text-xl sm:text-2xl p-4 sm:p-8">تصفح الفئات المتنوعة</h2>
-            <CategoriesGrid  categories={categories}/>
+            <Suspense fallback={<CategoriesSkeleton text=""/>}>
+                <CategoriesGrid  categories={categories}/>
+            </Suspense>
         </div>
     )
 }
