@@ -25,7 +25,7 @@ export default function DiscountCard(props:{
 }){
     const { discount } = props; 
     return(
-        <Card className="p-2 w-full h-full min-h-[100px]">
+        <Card className="p-2 w-full h-full min-h-[150px]">
             <CardContent className="p-0">
                 <div className="flex flex-col gap-4 p-2 items-center">
                     <h3 className="text-center text-lg font-semibold">{discount.discount}</h3>

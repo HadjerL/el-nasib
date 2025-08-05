@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod"
+import { useState } from "react";
 
 
 const colorSchema = z.object({
@@ -31,7 +32,11 @@ export default function CreateForm({color}:{
         },
     });
 
+    const [loading, setLoading] = useState(false)
+
     async function onSubmit(values: z.infer<typeof colorSchema>) {
+        setLoading(true);
+
         const formData = new FormData();
         formData.append('name', values.name);
 
@@ -63,6 +68,8 @@ export default function CreateForm({color}:{
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -83,7 +90,13 @@ export default function CreateForm({color}:{
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">{!color ? "Créer" : "Modifier"}</Button>
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {
+                        !color ?
+                        loading ? "Création en cours..." : "Créer" 
+                        : loading? "Modification en cours..." : "Modifier"
+                    }
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

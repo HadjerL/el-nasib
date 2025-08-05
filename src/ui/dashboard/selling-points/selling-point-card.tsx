@@ -25,18 +25,19 @@ export default function SellingPointsCard(props:{
 }){
     const { sellingPoint } = props; 
     return(
-        <Card className="p-2 w-full h-full min-h-[100px]">
+        <Card className="p-0.5 w-full h-full min-h-[320px] overflow-hidden">
             <CardContent className="p-0">
                 <iframe
                     src={sellingPoint.gmUrl}
                     allowFullScreen
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="border-0 w-full"
+                    className="border-0 aspect-video w-full scale-105"
                 />
                 <div className="flex flex-col gap-2 p-2 items-center">
                     <h3 className="text-center text-lg font-semibold">{sellingPoint.name}</h3>
                     <p className="text-center text-sm text-gray-700">{sellingPoint.phoneNumber}</p>
+                    <p className="text-center text-sm text-gray-700">{sellingPoint.email}</p>
                     <p className="text-center text-sm text-gray-700">{sellingPoint.location}</p>
                     <div className="flex flex-row gap-1 justify-end items-end w-full">
                         <UpdateButton item='selling-points' id={sellingPoint.id}/>

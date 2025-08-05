@@ -2,6 +2,9 @@ import { db } from "@/drizzle/db"
 import { TProductColor } from "@/drizzle/schema/product/product-colors";
 
 import ColorCard from "@/ui/dashboard/colors/color-card";
+import ColorCards from "./color-cards";
+import { Suspense } from "react";
+import ColorSkeleton from "./color-skeleton";
 
 export default async function ColorGrid(props:{
     query: string,
@@ -18,13 +21,9 @@ export default async function ColorGrid(props:{
     }
     return(
         <div className="flex flex-col items-center gap-4">
-            <div className="grid w-full grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 place-items-center gap-4">
-                {
-                    colors.map(color => (
-                        <ColorCard key={color.id} color={color}/>
-                    ))
-                }
-            </div>
+            <Suspense fallback={<ColorSkeleton/>}>
+                <ColorCards colors={colors}/>
+            </Suspense>
         </div>
     )
 }

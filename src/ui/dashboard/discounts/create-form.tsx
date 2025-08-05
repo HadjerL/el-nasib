@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod"
+import { useState } from "react";
 
 
 const discountSchema = z.object({
@@ -36,7 +37,11 @@ export default function CreateForm({discount}:{
         },
     });
 
+    const [loading, setLoading] = useState(false);
+
     async function onSubmit(values: z.infer<typeof discountSchema>) {
+        setLoading(true);
+
         const formData = new FormData();
         formData.append('name', String(values.discount));
         formData.append('isActivated', String(values.isActivated));
@@ -69,6 +74,8 @@ export default function CreateForm({discount}:{
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -134,7 +141,13 @@ export default function CreateForm({discount}:{
                     )}
                 />
 
-                <Button className="cursor-pointer" type="submit">{!discount ? "Créer" : "Modifier"}</Button>
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {
+                        !discount ?
+                        loading ? "Création en cours..." : "Créer" 
+                        : loading ? "Modification en cours..." : "Modifier"
+                    }
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

@@ -5,9 +5,9 @@ export default function CategorySkeleton() {
         <div
             role="status"
             aria-label="Chargement des categories"
-            className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 place-items-center gap-4 w-full"
+            className="flex flex-col items-center gap-4"
         >
-            {Array.from({ length: 6 }).map((_, index) => (
+            {Array.from({ length: 3 }).map((_, index) => (
                 <Card
                     key={index}
                     className="p-0 overflow-hidden h-full w-full min-h-[330px] animate-pulse"

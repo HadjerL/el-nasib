@@ -41,6 +41,7 @@ export default function CreateForm({brand}:{
     const router = useRouter();
     const [preview, setPreview] = useState<string | null>(brand?.imageUrl || null);
     const [file, setFile] = useState<File | null>(null);
+    const [loading, setLoading] = useState(false);
 
     const form = useForm<z.infer<typeof brandSchema>>({
         resolver: zodResolver(brandSchema),
@@ -52,6 +53,7 @@ export default function CreateForm({brand}:{
     });
 
     async function onSubmit(values: z.infer<typeof brandSchema>) {
+        setLoading(true)
         const formData = new FormData();
         formData.append('name', values.name);
         formData.append('description', values.description || '');
@@ -92,6 +94,8 @@ export default function CreateForm({brand}:{
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -170,7 +174,13 @@ export default function CreateForm({brand}:{
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">{!brand ? "Créer" : "Modifier"}</Button>
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {
+                        !brand ?
+                        loading? "Création en cours..." : "Créer" 
+                        : loading ? "Modification en cours..." : "Modifier"
+                    }
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

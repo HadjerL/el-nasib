@@ -24,7 +24,7 @@ export default function LinkCard(props: {
                 </div>
                 <div className="text-zinc-800">
                     <p className="text-lg z-10">{title}</p>
-                    <p className="text-lg z-10 font-semibold">{userName}</p>
+                    <p className="text-lg z-10 font-semibold" dir="ltr">{userName}</p>
                 </div>
             </Link>
         </li>

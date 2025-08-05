@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod"
+import { useState } from "react";
 
 
 const sizeSchema = z.object({
@@ -31,7 +32,11 @@ export default function CreateForm({size}:{
         },
     });
 
+    const [loading, setLoading] = useState(false);
+
     async function onSubmit(values: z.infer<typeof sizeSchema>) {
+        setLoading(true);
+
         const formData = new FormData();
         formData.append('name', values.name);
 
@@ -63,6 +68,8 @@ export default function CreateForm({size}:{
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -83,7 +90,13 @@ export default function CreateForm({size}:{
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">{!size ? "Créer" : "Modifier"}</Button>
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {
+                        !size ?
+                        loading ? "Création en cours..." : "Créer" 
+                        : loading ? "Modification en cours..." : "Modifier"
+                    }
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

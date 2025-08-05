@@ -50,7 +50,11 @@ export default function CreateForm({sellingPoint}: {
         },
     });
 
+    const [loading, setLoading] = useState(false);
+
     async function onSubmit(values: z.infer<typeof sellingPointSchema>) {
+        setLoading(true);
+
         const formData = new FormData();
         formData.append('name', values.name);
         formData.append('location', values.location);
@@ -104,6 +108,8 @@ export default function CreateForm({sellingPoint}: {
             });
             
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -204,8 +210,12 @@ export default function CreateForm({sellingPoint}: {
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">
-                    {!sellingPoint ? "Créer" : "Modifier"}
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {
+                        !sellingPoint ?
+                        loading ? "Création en cours..." : "Créer" 
+                        : loading ? "Modification en cours..." : "Modifier"
+                    }
                 </Button>
                 <ToastContainer/>
             </form>

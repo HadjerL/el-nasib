@@ -1,6 +1,8 @@
 import { TProductDiscount } from "@/drizzle/schema/product/product-discounts";
-import DiscountCard from "./discount-card";
 import { db } from "@/drizzle/db"
+import DiscountCards from "@/ui/dashboard/discounts/discount-cards";
+import { Suspense } from "react";
+import DiscountSkeleton from "./discount-skeleton";
 
 export default async function DiscountGrid(props:{
     query: string,
@@ -16,13 +18,9 @@ export default async function DiscountGrid(props:{
     }
     return(
         <div className="flex flex-col items-center gap-4">
-            <div className="grid w-full grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 place-items-center gap-4">
-                {
-                    discounts.map(discount => (
-                        <DiscountCard key={discount.id} discount={discount}/>
-                    ))
-                }
-            </div>
+            <Suspense fallback={<DiscountSkeleton />}>
+                <DiscountCards discounts={discounts}/>
+            </Suspense>
         </div>
     )
 }

@@ -1,6 +1,9 @@
 import { TProductSize } from "@/drizzle/schema/product/product-sizes";
 import SizeCard from "./size-card";
 import { db } from "@/drizzle/db"
+import SizeCards from "./size-cards";
+import { Suspense } from "react";
+import ColorSkeleton from "../colors/color-skeleton";
 
 
 export default async function SizeGrid(props:{
@@ -17,13 +20,9 @@ export default async function SizeGrid(props:{
     }
     return(
         <div className="flex flex-col items-center gap-4">
-            <div className="grid w-full grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 place-items-center gap-4">
-                {
-                    sizes.map(size => (
-                        <SizeCard key={size.id} size={size}/>
-                    ))
-                }
-            </div>
+            <Suspense fallback={<ColorSkeleton />}>
+                <SizeCards sizes={sizes}/>
+            </Suspense>
         </div>
     )
 }

@@ -1,4 +1,5 @@
 import { TSellingPoint } from "@/drizzle/schema/store/selling-points";
+import { MdOutlineMailOutline } from "react-icons/md";
 import { IoLocationOutline } from "react-icons/io5";
 import { IoLogoWhatsapp } from "react-icons/io5";
 
@@ -18,6 +19,10 @@ export default function SellingPointCard(props:{ sellingPoint: TSellingPoint }){
                     <div className="flex flex-row items-start justify-center sm:gap-1">
                         <IoLogoWhatsapp className="text-xl"/>
                         <p className="text-sm sm:text-base" dir="ltr">{sellingPoint.phoneNumber}</p>
+                    </div>
+                    <div className="flex flex-row items-start justify-center sm:gap-1">
+                        <MdOutlineMailOutline className="text-xl"/>
+                        <p className="text-sm sm:text-base" dir="ltr">{sellingPoint.email}</p>
                     </div>
                 </div>
                 {/* {!!sellingPoint.email && <p>{sellingPoint.email}</p>} */}

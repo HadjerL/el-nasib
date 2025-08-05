@@ -5,23 +5,26 @@ import Pagination from "@/ui/search/pagination";
 import { count, like } from "drizzle-orm";
 import SellingPointsCard from "@/ui/dashboard/selling-points/selling-point-card";
 import { Suspense } from "react";
+import PaginationSkeleton from "@/ui/search/pagination-skeleton";
+import SellingPointCards from "./selling-point-cards";
+import SellingPointSkeleton from "./selling-point-skeleton";
 
 export default async function SellingPointsGrid(props:{
     query: string,
     currentPage: number,
 }){
     const { query, currentPage } = props;
-    let allsellingPoints: TSellingPoint[] | [] =[];
+    let allSellingPoints: TSellingPoint[] | [] =[];
     let sellingPointsCount: number = 1;
     if (query){
-        allsellingPoints = await db.query.sellingPoints.findMany({
+        allSellingPoints = await db.query.sellingPoints.findMany({
             where: (sellingPoint, {like})=>(like(sellingPoint.name, `%${query}%`)),
             limit:8,
             offset: (currentPage - 1) * 10
         })
         sellingPointsCount = (await db.select({ count: count() }).from(sellingPoints).where(like(sellingPoints.name, `${query}`)))[0].count
     } else {
-        allsellingPoints = await db.query.sellingPoints.findMany({
+        allSellingPoints = await db.query.sellingPoints.findMany({
             limit:8,
             offset: (currentPage - 1) * 10
         });
@@ -30,14 +33,10 @@ export default async function SellingPointsGrid(props:{
     const totalPages =  Math.ceil(sellingPointsCount/10);
     return(
         <div className="flex flex-col items-center gap-4">
-            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 place-items-center gap-4">
-                {
-                    allsellingPoints.map(sellingPoint => (
-                        <SellingPointsCard key={sellingPoint.id} sellingPoint={sellingPoint}/>
-                    ))
-                }
-            </div>
-            <Suspense>
+            <Suspense fallback={<SellingPointSkeleton />}>
+                <SellingPointCards sellingPoints={allSellingPoints}/>
+            </Suspense>
+            <Suspense fallback={<PaginationSkeleton />}>
                 <Pagination totalPages={totalPages} dir="ltr"/>
             </Suspense>
         </div>
