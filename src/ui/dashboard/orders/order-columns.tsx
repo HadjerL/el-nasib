@@ -123,10 +123,12 @@ export const columns: ColumnDef<TOrder>[] = [
                         order.status === 'EN_ATTENTE' && (
                             <Link href={`/managingCenter/dashboard/orders/${order.id}`} className="rounded-md p-1">
                                 <span className="sr-only">Voir les détails</span>
-                                <FaPencil className="w-5" />
                             </Link>
                         )
                     }
+                    <Link href={`/managingCenter/dashboard/orders/${order.id}/edit`} className="rounded-md p-1">
+                        <FaPencil className="w-5" />
+                    </Link>
                     <form
                         action={async () => {
                             try{

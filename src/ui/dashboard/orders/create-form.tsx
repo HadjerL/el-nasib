@@ -77,6 +77,7 @@ export default function CreateForm({
     const router = useRouter();
     const [communes, setCommunes] = useState<TCity[]>([]);
     const [selectedProducts, setSelectedProducts] =useState<productAttr[]>(initialSelectedProduct || [])
+    const [loading, setLoading] =useState(false)
 
     const form = useForm<z.infer<typeof orderSchema>>({
         resolver: zodResolver(orderSchema),
@@ -92,12 +93,13 @@ export default function CreateForm({
     });
 
     async function onSubmit(values: z.infer<typeof orderSchema>) {
+        setLoading(true)
+
         const orderData = {
             ...values,
             cart: selectedProducts
         };
         console.log("🚀 ~ onSubmit ~ orderData:", orderData)
-        
 
         try {
             const url = order 
@@ -131,6 +133,8 @@ export default function CreateForm({
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
     
@@ -262,7 +266,11 @@ export default function CreateForm({
                                     )}
                                 />
                             </fieldset>
-                            <Button className="cursor-pointer" type="submit">{!order ? "Créer" : "Modifier"}</Button>
+                            <Button className="cursor-pointer" type="submit" disabled={loading}>
+                                {!order ?
+                                loading ? "Création en cours...": "Créer" 
+                                : loading ? "Modification en cours..." : "Modifier"}
+                            </Button>
                             <ToastContainer/>
                         </form>
                     </Form>

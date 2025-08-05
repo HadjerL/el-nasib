@@ -1,9 +1,10 @@
 import { UpdateButton } from "../common/buttons";
 import { TOrder } from "@/drizzle/schema/order/order";
 import { Card, CardContent } from "@/components/ui/card";
-
 import OrderStatus from "./status";
 import OrderProducts from "./order-products";
+import { Suspense } from "react";
+import OrderProductsSkeleton from "./order-products-skelton";
 
 export default function OrderCard(props:{
     order: TOrder
@@ -61,7 +62,9 @@ export default function OrderCard(props:{
                     </div>
                     <div className="w-full">
                         <h3 className="mb-6 font-semibold">Produits:</h3>
-                        <OrderProducts cart={initialSelectedProduct}/>
+                        <Suspense fallback={<OrderProductsSkeleton/>}>
+                            <OrderProducts cart={initialSelectedProduct}/>
+                        </Suspense>
                     </div>
                     {
                         order.status === 'EN_ATTENTE' && (

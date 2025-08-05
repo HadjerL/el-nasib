@@ -41,6 +41,7 @@ export default function CreateForm({category}:{
     const router = useRouter();
   const [preview, setPreview] = useState<string | null>(category?.imageUrl || null);
   const [file, setFile] = useState<File | null>(null);
+  const [loading, setLoading] = useState(false)
 
   const form = useForm<z.infer<typeof categorySchema>>({
     resolver: zodResolver(categorySchema),
@@ -52,6 +53,7 @@ export default function CreateForm({category}:{
   });
 
   async function onSubmit(values: z.infer<typeof categorySchema>) {
+    setLoading(true)
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('description', values.description || '');
@@ -93,6 +95,8 @@ export default function CreateForm({category}:{
     } catch (error) {
       toast.error('Une erreur est survenue');
       console.error('Error submitting form:', error);
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -171,7 +175,13 @@ export default function CreateForm({category}:{
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">{!category ? "Créer" : "Modifier"}</Button>
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                  {
+                    !category ?
+                    loading ? "Création en cours..." : "Créer" 
+                    : loading ? "Modification en cours..." : "Modifier"
+                  }
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>
