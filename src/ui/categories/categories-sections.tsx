@@ -2,10 +2,13 @@ import { db } from "@/drizzle/db";
 import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import CategoriesGrid from "./categories-grid";
+import { desc } from "drizzle-orm";
+import { productCategories } from "@/drizzle/schema";
 
 export default async function CategoriesSection() {
     const categories = await db.query.productCategories.findMany({
-        limit:4
+        limit:4,
+        orderBy: desc(productCategories.createdAt)
     });
 
     return (

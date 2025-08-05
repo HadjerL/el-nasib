@@ -2,10 +2,13 @@ import { db } from "@/drizzle/db";;
 import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import BrandGrid from "./brand-grid";
+import { productBrands } from "@/drizzle/schema";
+import { desc } from "drizzle-orm";
 
 export default async function BrandSection() {
     const brands = await db.query.productBrands.findMany({
         limit: 6,
+        orderBy: desc(productBrands.createdAt)
     });
 
     return (
