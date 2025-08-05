@@ -30,7 +30,7 @@ export default function CategoryCard(props:{
 }){
     const { category } = props; 
     return(
-        <Card className="p-0 overflow-hidden h-full w-full min-h-[300px]">
+        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[330px]">
             <CardContent className="p-0">
                 {
                     category.imageUrl? (
@@ -39,7 +39,7 @@ export default function CategoryCard(props:{
                             width={1280}
                             height={853}
                             alt={`${category.name} category`}
-                            className="aspect-4/3 object-cover"
+                            className="aspect-4/3 object-cover w-full scale-105"
                         />
                     ): (
                         <div className="aspect-4/3 bg-gray-200 flex items-center justify-center">
