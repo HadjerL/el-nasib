@@ -1,7 +1,6 @@
 export const revalidate = 60;
 
 import { getProductPages } from "@/lib/db/products";
-import ProductCard from "@/ui/products/product-card";
 import ProductGrid from "@/ui/products/product-grid";
 import ProductGridSkeleton from "@/ui/products/product-grid-skeleton";
 import Filter from "@/ui/search/filter";

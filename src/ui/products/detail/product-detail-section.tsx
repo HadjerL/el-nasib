@@ -2,7 +2,6 @@
 
 import { TProductWithAll } from "@/lib/db/products";
 import ProductDetails from "@/ui/products/detail/product-details";
-import Image from "next/image";
 import { useState, Dispatch, SetStateAction, Suspense } from "react";
 import ProductDetailsImages from "./product-details-images";
 import ProductDetailsSkeleton from "./product-details.skeleton";
