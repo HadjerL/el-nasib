@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod"
+import { useState } from "react";
 
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
 
@@ -54,8 +55,10 @@ export default function CreateForm(){
         },
     });
     
+    const [loading, setLoading] = useState(false)
 
     async function onSubmit(values: z.infer<typeof userSchema>) {
+        setLoading(true);
         const formData = new FormData();
         formData.append("firstName", values.firstName); // Append first name
         formData.append("lastName", values.lastName);   // Append last name
@@ -81,6 +84,8 @@ export default function CreateForm(){
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -161,7 +166,9 @@ export default function CreateForm(){
                         </FormItem>
                     )}
                 />
-                <Button className="cursor-pointer" type="submit">{"Créer"}</Button>
+                <Button type="submit" className="w-full" disabled={loading}>
+                    {loading ? "Création en cours..." : "Créer"}
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

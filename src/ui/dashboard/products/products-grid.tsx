@@ -1,7 +1,9 @@
 import { getProductPages } from "@/lib/db/products";
 import Pagination from "@/ui/search/pagination";
-import ProductCard from "./product-card";
 import { Suspense } from "react";
+import ProductCards from "@/ui/dashboard/products/products-cards";
+import ProductCardsSkeleton from "@/ui/dashboard/products/product-skelton";
+import PaginationSkeleton from "@/ui/search/pagination-skeleton";
 
 export default async function ProductGrid(props: {
     query: string;
@@ -23,12 +25,10 @@ export default async function ProductGrid(props: {
         <div className="flex flex-col items-center gap-4">
             {searchedProducts && searchedProducts.length > 0 ? (
                 <>
-                    <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 place-items-center gap-4">
-                        {searchedProducts.map((product) => (
-                            <ProductCard key={product.id} product={product} />
-                        ))}
-                    </div>
-                    <Suspense>
+                    <Suspense fallback={<ProductCardsSkeleton />}>
+                        <ProductCards searchedProducts={searchedProducts} />
+                    </Suspense>
+                    <Suspense fallback={<PaginationSkeleton />}>
                         <Pagination totalPages={totalPages} dir="ltr" />
                     </Suspense>
                 </>

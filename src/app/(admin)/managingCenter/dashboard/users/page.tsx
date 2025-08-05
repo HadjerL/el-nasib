@@ -8,6 +8,7 @@ import { TWilaya } from "@/drizzle/schema/order/wilaya";
 import { TCity } from "@/drizzle/schema/order/city";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import UsersColumnsSkeleton from "@/ui/dashboard/users/user-skeleton";
 
 
 export const revalidate = 60;
@@ -23,7 +24,6 @@ export const metadata : Metadata = {
         locale: 'ar_DZ',
     },
 }
-
 export interface UniqueUser {
     id: string;
     firstName: string;
@@ -36,6 +36,15 @@ export interface UniqueUser {
     orderCount: number;
     lastOrderDate: string;
 }
+const columnNames = [
+    'Prénom',
+    'Nom',
+    'N° de .tel',
+    'N° de .tel secondaire',
+    'Adresse',
+    'Wilaya',
+    'Commune',
+]
 
 export default async function page(
     props: { 
@@ -145,7 +154,9 @@ export default async function page(
                     </Suspense>
                 </div>
                 <div>
-                    <UsersTable columns={columns} data={uniqueUsers}/>
+                    <Suspense fallback={<UsersColumnsSkeleton columns={columnNames}/>}>
+                        <UsersTable columns={columns} data={uniqueUsers}/>
+                    </Suspense>
                 </div>
             </div>
         </div>

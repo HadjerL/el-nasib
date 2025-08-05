@@ -11,12 +11,14 @@ import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from "@/components/ui/select";
+import { useState } from "react";
+import { resolve } from "path";
 
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
 
@@ -94,7 +96,10 @@ export function UpdateForm({ user }: {
         },
     });
 
+    const [loading, setLoading] = useState(false);
+
     async function onSubmit(values: z.infer<typeof updateUserSchema>) {
+        setLoading(true);
         try {
             const formData = new FormData();
     
@@ -129,6 +134,8 @@ export function UpdateForm({ user }: {
         } catch (error) {
             toast.error(error instanceof Error ? error.message : 'Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally{
+            setLoading(false);
         }
     }
     
@@ -224,7 +231,9 @@ export function UpdateForm({ user }: {
                         </FormItem>
                     )}
                 />
-                <Button type="submit">Modifier</Button>
+                <Button type="submit" disabled={loading}>
+                    {loading? 'Modification en cours...' : 'Modifier'}
+                </Button>
                 <ToastContainer/>
             </form>
         </Form>

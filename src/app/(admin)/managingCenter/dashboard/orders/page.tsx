@@ -8,6 +8,7 @@ import { db } from "@/drizzle/db";
 import StatusFilter from "@/ui/dashboard/orders/status-filter";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import UsersColumnsSkeleton from "@/ui/dashboard/users/user-skeleton";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -22,6 +23,18 @@ export const metadata: Metadata = {
     },
 }
 
+const columnNames = [
+    'Date',
+    'Prénom',
+    'Nom',
+    'N° de .tel',
+    'N° de .tel secondaire',
+    'Adresse',
+    'Etat',
+    'Wilaya',
+    'Commune',
+    'Prix(DZD)',
+]
 
 export default async function page(
     props: { 
@@ -160,7 +173,9 @@ export default async function page(
                     </Suspense>
                 </div>
                 <div>
-                    <OrderTable columns={columns} data={allOrders}/>
+                    <Suspense fallback={<UsersColumnsSkeleton columns={columnNames}/>}>
+                        <OrderTable columns={columns} data={allOrders}/>
+                    </Suspense>
                 </div>
             </div>
         </div>

@@ -36,13 +36,13 @@ export default function StatusFilter(props: {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="outline">Open</Button>
+                <Button variant="outline">Filtres</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56">
-                <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+                <DropdownMenuLabel>Etats</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup value={defaultValue} onValueChange={handleChange}>
-                    <DropdownMenuRadioItem value="all">All</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="all">Tous</DropdownMenuRadioItem>
                     {
                         orderStatuses.map(status => (
                             <DropdownMenuRadioItem key={status} value={status}>{status}</DropdownMenuRadioItem>

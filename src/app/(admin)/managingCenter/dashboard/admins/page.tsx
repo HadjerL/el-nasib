@@ -3,6 +3,7 @@ import AdminTable from "@/ui/dashboard/admins/admins-table";
 import Search from "@/ui/dashboard/common/search";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import AdminTableSkeleton from "@/ui/dashboard/admins/admin-skeleton";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
@@ -40,7 +41,9 @@ export default async function page(
                     <CreateButton placeholder="un moderateur" item="admins"/>
                 </div>
                 <div>
-                    <AdminTable query={query}/>
+                    <Suspense fallback={<AdminTableSkeleton />}>
+                        <AdminTable query={query}/>
+                    </Suspense>
                 </div>
             </div>
         </div>

@@ -155,6 +155,7 @@ export default function CreateForm({
     );
     const [removedAdditionalImages, setRemovedAdditionalImages] = useState<string[]>([]);
     const [colorImages, setColorImages] = useState<Record<string, ColorImageData>>(initialAdditionalColorImages);
+    const [loading, setLoading] = useState(false);
     
     // const urlToFile = async (url: string): Promise<File> => {
     //     try {
@@ -342,6 +343,8 @@ export default function CreateForm({
     const selectedPrincipleColor = colors.find(color => color.id === principleColorId)?.name || ''
 
     async function onSubmit(values: z.infer<typeof productSchema>) {
+        setLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 3000))
         const formData = new FormData();
         
         // Basic product info
@@ -427,6 +430,8 @@ export default function CreateForm({
         } catch (error) {
             toast.error('Une erreur est survenue');
             console.error('Error submitting form:', error);
+        } finally {
+            setLoading(false)
         }
     }
     
@@ -725,8 +730,10 @@ export default function CreateForm({
                         />
                     );
                 })}
-                <Button className="cursor-pointer" type="submit">
-                    {!product ? "Créer" : "Modifier"}
+                <Button className="cursor-pointer" type="submit" disabled={loading}>
+                    {!product ?
+                    loading ? "Création en cours..." : "Créer"
+                    : loading? "Modéfication en cours...": "Modifier"}
                 </Button>
                 <ToastContainer/>
             </form>
