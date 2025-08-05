@@ -1,5 +1,4 @@
 import { TProductSize } from "@/drizzle/schema/product/product-sizes";
-import SizeCard from "./size-card";
 import { db } from "@/drizzle/db"
 import SizeCards from "./size-cards";
 import { Suspense } from "react";

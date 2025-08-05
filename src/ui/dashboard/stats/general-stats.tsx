@@ -25,7 +25,6 @@ async function getArchivedOrdersRevenue() {
 }
 
 export default async function StatCardsGrid(){
-    await new Promise(resolve => setTimeout(resolve, 5000))
     const totalOrders = await db.$count(orders, eq(orders.status, "ARCHIVÉ"));
     const totalRevenue = await getArchivedOrdersRevenue();
     const formattedRevenue = formatCurrency(totalRevenue);

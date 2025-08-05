@@ -32,7 +32,6 @@ export default async function page(props: {
         price?: string,
     }> 
 }) {
-        await new Promise(resolve => setTimeout(resolve, 2000));
         const searchParams = await props.searchParams;
         const query = searchParams?.query || '';
         const currentPage = Number(searchParams?.page) || 1;

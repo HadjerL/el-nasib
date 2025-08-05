@@ -344,7 +344,6 @@ export default function CreateForm({
 
     async function onSubmit(values: z.infer<typeof productSchema>) {
         setLoading(true);
-        await new Promise(resolve => setTimeout(resolve, 3000))
         const formData = new FormData();
         
         // Basic product info

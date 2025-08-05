@@ -1,4 +1,4 @@
-import { TProductWithAll, TRecentProducts } from "@/lib/db/products";
+import { TProductWithAll } from "@/lib/db/products";
 import ProductCard from "@/ui/dashboard/products/product-card";
 
 export default function ProductCards({

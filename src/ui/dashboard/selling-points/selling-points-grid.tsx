@@ -3,7 +3,6 @@ import {sellingPoints } from "@/drizzle/schema"
 import { TSellingPoint } from "@/drizzle/schema/store/selling-points";
 import Pagination from "@/ui/search/pagination";
 import { count, like } from "drizzle-orm";
-import SellingPointsCard from "@/ui/dashboard/selling-points/selling-point-card";
 import { Suspense } from "react";
 import PaginationSkeleton from "@/ui/search/pagination-skeleton";
 import SellingPointCards from "./selling-point-cards";

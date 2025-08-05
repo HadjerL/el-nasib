@@ -18,7 +18,6 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { useState } from "react";
-import { resolve } from "path";
 
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
 

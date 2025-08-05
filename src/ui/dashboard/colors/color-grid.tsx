@@ -1,7 +1,5 @@
 import { db } from "@/drizzle/db"
 import { TProductColor } from "@/drizzle/schema/product/product-colors";
-
-import ColorCard from "@/ui/dashboard/colors/color-card";
 import ColorCards from "./color-cards";
 import { Suspense } from "react";
 import ColorSkeleton from "./color-skeleton";
