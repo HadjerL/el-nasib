@@ -30,7 +30,7 @@ export default function CategoryCard(props:{
 }){
     const { category } = props; 
     return(
-        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[330px]">
+        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[360px]">
             <CardContent className="p-0">
                 {
                     category.imageUrl? (

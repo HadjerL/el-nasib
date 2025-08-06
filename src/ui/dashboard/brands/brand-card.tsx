@@ -31,7 +31,7 @@ export default function BrandCard(props:{
 }){
     const { brand } = props; 
     return(
-        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[380px]">
+        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[410px]">
             <CardContent className="p-0">
                 {
                     brand.imageUrl ? (
