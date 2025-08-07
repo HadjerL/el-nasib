@@ -31,7 +31,7 @@ export default function BrandCard(props:{
 }){
     const { brand } = props; 
     return(
-        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[410px]">
+        <Card className="p-0.5 overflow-hidden h-full w-full min-h-[450px]">
             <CardContent className="p-0">
                 {
                     brand.imageUrl ? (
@@ -53,7 +53,7 @@ export default function BrandCard(props:{
                     {
                         (brand.description?.length ?? 0) > 100 ? (
                             <p className="text-center text-sm text-gray-700">
-                                {(brand.description ?? "").slice(0, 100)}...{" "}
+                                {(brand.description ?? "").slice(0, 60)}...{" "}
                                 <a 
                                     href={`brands/${brand.id}/edit`} 
                                     className="text-[var(--blue)] underline"

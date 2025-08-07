@@ -10,7 +10,7 @@ export default function SellingPointSkeleton() {
             {Array.from({ length: 4 }).map((_, index) => (
                 <Card
                     key={index}
-                    className="p-0 overflow-hidden h-full w-full min-h-[330px] animate-pulse"
+                    className="p-0 overflow-hidden h-full w-full min-h-[340px] animate-pulse"
                     aria-hidden="true"
                 >
                     <CardContent className="p-0">

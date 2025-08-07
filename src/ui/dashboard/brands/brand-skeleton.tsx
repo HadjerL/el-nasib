@@ -10,7 +10,7 @@ export default function BrandSkeleton() {
             {Array.from({ length: 3 }).map((_, index) => (
                 <Card
                     key={index}
-                    className="p-0 overflow-hidden h-full w-full min-h-[410px] animate-pulse"
+                    className="p-0 overflow-hidden h-full w-full min-h-[450px] animate-pulse"
                     aria-hidden="true"
                 >
                     <CardContent className="p-0">

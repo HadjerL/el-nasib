@@ -25,7 +25,7 @@ export default function SellingPointsCard(props:{
 }){
     const { sellingPoint } = props; 
     return(
-        <Card className="p-0.5 w-full h-full min-h-[320px] overflow-hidden">
+        <Card className="p-0.5 w-full h-full min-h-[340px] overflow-hidden">
             <CardContent className="p-0">
                 <iframe
                     src={sellingPoint.gmUrl}
