@@ -24,6 +24,8 @@ jobs:
           node-version: 20
           cache: 'pnpm'
 
+      - name: create uploads directory
+        run: mkdir -p public/uploads
       # Download existing uploads from server before build
       - name: Download uploads folder
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
