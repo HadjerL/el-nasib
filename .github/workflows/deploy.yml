@@ -1,0 +1,59 @@
+name: Deploy to cPanel via FTP
+
+on:
+  push:
+    branches:
+      - main # or your deployment branch
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install PNPM
+        run: npm install -g pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Next.js project
+        run: |
+          pnpm build
+          cp -r .next/static .next/standalone/.next
+          cp -r public .next/standalone
+
+      - name: Prepare upload (zip everything except excluded files)
+        run: |
+          zip -r build.zip . -x \
+            "node_modules/*" \
+            "node_modules/**" \
+            ".git/*" \
+            ".git/**" \
+            ".next/cache/**" \
+            ".env" \
+            ".env.*" \
+            "build.zip"
+
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}/
+          local-dir: ./ # contains build.zip
+          exclude: |
+            **/node_modules/**
+            **/.git/**
+            **/.github/**
+            **/.env*
+            public/uploads/**
