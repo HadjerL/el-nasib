@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import CreateForm from "@/ui/dashboard/orders/create-form";
 import Breadcrumb from "@/ui/dashboard/common/bread-curmbs";
 import { db } from "@/drizzle/db";
