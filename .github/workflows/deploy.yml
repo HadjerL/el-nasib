@@ -24,6 +24,17 @@ jobs:
           node-version: 20
           cache: 'pnpm'
 
+      # Download existing uploads from server before build
+      - name: Download uploads folder
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./public/uploads
+          server-dir: public_html/nassib/public/uploads/
+          exclude: ""
+
       - name: Install dependencies
         run: pnpm install
 
@@ -33,17 +44,17 @@ jobs:
           cp -r .next/static .next/standalone/.next
           cp -r public .next/standalone
 
-      - name: Prepare upload (zip everything except excluded files)
-        run: |
-          zip -r build.zip . -x \
-            "node_modules/*" \
-            "node_modules/**" \
-            ".git/*" \
-            ".git/**" \
-            ".next/cache/**" \
-            ".env" \
-            ".env.*" \
-            "build.zip"
+      # - name: Prepare upload (zip everything except excluded files)
+      #   run: |
+      #     zip -r build.zip . -x \
+      #       "node_modules/*" \
+      #       "node_modules/**" \
+      #       ".git/*" \
+      #       ".git/**" \
+      #       ".next/cache/**" \
+      #       ".env" \
+      #       ".env.*" \
+      #       "build.zip"
 
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -58,4 +69,3 @@ jobs:
             **/.git/**
             **/.github/**
             **/.env*
-            public/uploads/**
