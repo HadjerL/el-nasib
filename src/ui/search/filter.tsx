@@ -91,7 +91,7 @@ export default function Filter(props: {
 
     return (
         <div className="bg-white shadow-sm p-4 sm:p-6 border-t border-gray-100">
-            <details open>
+            <details>
                 {/* <summary className="mb-6"></summary> */}
                 <summary className="text-lg font-semibold text-gray-800 mb-">تصفية النتائج</summary>
                 

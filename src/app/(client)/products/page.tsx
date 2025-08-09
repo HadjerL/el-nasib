@@ -51,9 +51,9 @@ export default async function page(props: {
 
         const {searchedProducts, totalPages, /*totalProducts*/} = productPages
 
-        if(searchedProducts.length == 0) {
-            return <p className="p-14 text-center">عذرًا، لم يتم العثور على أي نتائج تطابق البحث.</p>;
-        }
+        // if(searchedProducts.length == 0) {
+        //     return <p className="p-14 text-center">عذرًا، لم يتم العثور على أي نتائج تطابق البحث.</p>;
+        // }
         const categories = Array.from(
             new Set(
                 searchedProducts.flatMap((product) =>
@@ -75,8 +75,8 @@ export default async function page(props: {
     )
 
     // const minPrice =  / 500
-    const minPrice = Math.floor(searchedProducts.reduce((a,b) => Math.min(a,b.price), searchedProducts[0]?.price) / 500) * 500
-    const maxPrice = Math.ceil(searchedProducts.reduce((a,b) => Math.max(a,b.price), searchedProducts[0]?.price) / 500 ) * 500
+    const minPrice = Math.floor(searchedProducts.reduce((a,b) => Math.min(a,b.price), searchedProducts[0]?.price) / 500) * 500 || 0
+    const maxPrice = Math.ceil(searchedProducts.reduce((a,b) => Math.max(a,b.price), searchedProducts[0]?.price) / 500 ) * 500 || 0
 
 
     return (
