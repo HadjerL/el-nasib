@@ -22,6 +22,8 @@ export default function ProductCard({ product }: { product: TRecentProduct }) {
                         alt={product.name}
                         fill
                         className="aspect-4/3 object-cover border-b border-b-[var(--text)]"
+                        placeholder="blur"
+                        blurDataURL="elementor-placeholder-image.png"
                     />
                 </Link>
             ):(
