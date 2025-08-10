@@ -3,9 +3,9 @@
 import { TProductWithAll } from "@/lib/db/products";
 import ProductDetails from "@/ui/products/detail/product-details";
 import { useState, Dispatch, SetStateAction, Suspense } from "react";
-import ProductDetailsImages from "./product-details-images";
-import ProductDetailsSkeleton from "./product-details.skeleton";
-import ProductDetailsImagesSkeleton from "./product-details-images-skeleton";
+import ProductDetailsImages from "@/ui/products/detail/product-details-images";
+import ProductDetailsSkeleton from "@/ui/products/detail/product-details.skeleton";
+import ProductDetailsImagesSkeleton from "@/ui/products/detail/product-details-images-skeleton";
 
 export default function ProductDetailSection(props: { product: TProductWithAll }) {
     const { product } = props;

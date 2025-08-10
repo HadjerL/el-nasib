@@ -1,8 +1,8 @@
 'use client';
 
 import { IoSend } from "react-icons/io5";
-import SelectField from "./order-select-field";
-import InputField from "./order-input-field";
+import SelectField from "@/ui/order/order-select-field";
+import InputField from "@/ui/order/order-input-field";
 import { useEffect, useState } from "react";
 import { TWilaya } from "@/drizzle/schema/order/wilaya";
 import { TCity } from "@/drizzle/schema/order/city";

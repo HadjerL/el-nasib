@@ -257,7 +257,7 @@ export default function ProductDetails(props: {
 
             </div>
 
-            <div className="flex items-center gap-5 flex-col sm:flex-row">
+            <div className="flex items-center gap-5 flex-col-reverse sm:flex-row">
                 <button 
                     onClick={handleAddToShoppingBag}
                     className="
