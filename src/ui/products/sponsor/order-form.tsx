@@ -12,6 +12,8 @@ import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { TProductWithAll } from "@/lib/db/products";
 import { Product } from "@/lib/type";
+import Link from "next/link";
+import SuccessModel from "@/ui/order/success-model";
 
 // Define the Zod schema for validation
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
@@ -76,6 +78,8 @@ export default function OrderForm({
     const [isLoadingWilayas, setIsLoadingWilayas] = useState(false);
     const [isLoadingCities, setIsLoadingCities] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
+
     const discounts = (product?.productsToDiscounts ?? [])
     .map((discount) => discount.discount)
     .filter((dis) => dis.isActivated);
@@ -139,7 +143,7 @@ export default function OrderForm({
                     ? (product?.price ?? 0) - Math.round(((product?.price ?? 0) * totalDiscount) / 100) 
                     : (product?.price ?? 0),
                 color: formData.color,
-                size: formData.size,
+                size: formData.size || "غير محدد",
                 discountPercentage: totalDiscount,
                 brand: product?.brand.name || '',
                 thumbnail: url,
@@ -150,7 +154,7 @@ export default function OrderForm({
             console.log("🚀 ~ handleSubmit ~ formWithCart:", formWithCart)
 
             orderSchema.parse(formWithCart);
-    
+
             // Clear errors if validation passes
             setErrors({});
     
@@ -161,7 +165,7 @@ export default function OrderForm({
             });
     
             if (response.ok) {
-                toast.success("تم إرسال طلبك بنجاح");
+                setShowSuccessModal(true);
     
                 // Clear the form and reset the cart
                 setFormData({
@@ -181,6 +185,7 @@ export default function OrderForm({
                 alert("حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.");
             }
         } catch (error) {
+            console.error("Error during form submission:", error);
             if (error instanceof z.ZodError) {
                 const fieldErrors: Record<string, string> = {};
                 error.errors.forEach((err) => {
@@ -196,179 +201,192 @@ export default function OrderForm({
         }
     };
 
+    const discountedPrice =
+    totalDiscount > 0
+        ? (product?.price ?? 0) - Math.round(((product?.price ?? 0) * totalDiscount) / 100)
+        : (product?.price ?? 0);
+
+    const totalPrice = discountedPrice * formData.quantity;
+
     return (
         <div className="">
-            <ToastContainer/>
-            {
-            
-                <div>
-                    <form className="" onSubmit={handleSubmit}>
-                        {/* Personal Information Section */}
-                        <fieldset className="mb-6">
-                            <legend className="text-lg font-semibold mb-2">المعلومات الشخصية</legend>
-                            <div className="grid grid-cols-2 gap-4">
-                                <InputField
-                                    id="first-name"
-                                    label="الاسم"
-                                    required
-                                    placeholder="اسمك"
-                                    name="firstName"
-                                    value={formData.firstName}
-                                    onChange={handleInputChange}
-                                    error={errors.firstName}
-                                />
-                                <InputField
-                                    id="last-name"
-                                    label="اللقب"
-                                    required
-                                    placeholder="لقبك"
-                                    name="lastName"
-                                    value={formData.lastName}
-                                    onChange={handleInputChange}
-                                    error={errors.lastName}
-                                />
-                                <InputField
-                                    id="phone-number"
-                                    label="رقم الهاتف"
-                                    required
-                                    placeholder="رقم هاتفك"
-                                    name="phoneNumber"
-                                    value={formData.phoneNumber}
-                                    onChange={handleInputChange}
-                                    error={errors.phoneNumber}
-                                />
-                            </div>
-                        </fieldset>
+            <SuccessModel
+                showSuccessModal={showSuccessModal}
+                setShowSuccessModal={setShowSuccessModal}
+            />
 
-                        {/* Shipping Information Section */}
-                        <fieldset>
-                            <legend className="text-lg font-semibold mb-2">معلومات الشحن</legend>
-                            <div className="grid grid-cols-2 gap-4">
-                                <SelectField
-                                    id="wilaya"
-                                    label="الولاية"
-                                    required
-                                    name="wilaya"
-                                    options={
-                                        isLoadingWilayas
-                                            ? [{ value: '', label: '...جارٍ التحميل' }]
-                                            : [
-                                                { value: '', label: '_اختر ولايتك_' },
-                                                ...wilayas.map((wilaya) => ({
-                                                    value: wilaya.wilayaCode,
-                                                    label: `${wilaya.wilayaCode}- ${wilaya.wilayaName}`
-                                                }))
-                                            ]
-                                    }
-                                    value={formData.wilaya}
-                                    handleWilayaChange={ handleWilayaChange }
-                                    error={errors.wilaya}
-                                />
-                                <SelectField
-                                    id="city"
-                                    label="البلدية"
-                                    required
-                                    name="city"
-                                    options={
-                                        isLoadingCities
-                                            ? [{ value: '', label: '...جارٍ التحميل' }]
-                                            : [
-                                                { value: '', label: '_اختر بلديتك_' },
-                                                ...communes.map((commune) => ({
-                                                    value: commune.id,
-                                                    label: commune.communeName
-                                                }))
-                                            ]
-                                    }
-                                    handleChange={handleInputChange}
-                                    value={formData.city}
-                                    error={errors.city}
-                                />
-                                <InputField
-                                    id="address"
-                                    label="العنوان"
-                                    required
-                                    placeholder="عنوانك"
-                                    name="address"
-                                    value={formData.address}
-                                    onChange={handleInputChange}
-                                    error={errors.address}
-                                />
-                            </div>
-                        </fieldset>
-                        <fieldset className="mb-6">
-                            <legend className="text-lg font-semibold mb-2">معلومات إضافية</legend>
-                            <div className="grid grid-cols-2 gap-4">
-                                <SelectField
-                                    id="color"
-                                    label="اللون"
-                                    required
-                                    name="color"
-                                    options={[
-                                        ...[{ value: '', label: '_اختر اللون_' }],
-                                        ...colors.map(color => ({value:color, label:color}))
-                                    ]}
-                                    handleChange={handleInputChange}
-                                    value={formData.color}
-                                    error={errors.color}
-                                />
-                                <SelectField
-                                    id="size"
-                                    label="المقاس"
-                                    required
-                                    name="size"
-                                    options={[
-                                        ...[{ value: '', label: '_اختر المقاس_' }],
-                                        ...sizes.map(size => ({ value: size, label: size }))
-                                    ]}
-                                    handleChange={handleInputChange}
-                                    value={formData.size}
-                                    error={errors.size}
-                                />
-                                    <InputField
-                                        id="quantity"
-                                        label="الكمية"
-                                        required
-                                        placeholder="أدخل الكمية"
-                                        name="quantity"
-                                        value={String(formData.quantity)}
-                                        onChange={
-                                            (e) => {
-                                                const value = Math.max(1, Number(e.target.value));
-                                                setFormData({ ...formData, quantity: value });
-                                            }
-                                        }
-                                        error={errors.quantity}
-                                        type="number"
-                                        
-                                    />
-                            </div>
-                        </fieldset>
-                        <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className={`
-                                flex flex-row-reverse gap-2 items-center rounded my-4 sm:my-8 justify-center text-center py-3 w-full 
-                                ${isSubmitting ? 'bg-[var(--blue)]/70 cursor-not-allowed' : 'cursor-pointer hover:bg-[var(--blue)]/90'} 
-                                bg-[var(--blue)] text-[var(--light)]
-                            `}
-                        >
-
+            <div>
+                <form className="" onSubmit={handleSubmit}>
+                    {/* Personal Information Section */}
+                    <fieldset className="mb-6">
+                        <legend className="text-lg font-semibold mb-2">المعلومات الشخصية</legend>
+                        <div className="grid grid-cols-2 gap-4">
+                            <InputField
+                                id="first-name"
+                                label="الاسم"
+                                required
+                                placeholder="اسمك"
+                                name="firstName"
+                                value={formData.firstName}
+                                onChange={handleInputChange}
+                                error={errors.firstName}
+                            />
+                            <InputField
+                                id="last-name"
+                                label="اللقب"
+                                required
+                                placeholder="لقبك"
+                                name="lastName"
+                                value={formData.lastName}
+                                onChange={handleInputChange}
+                                error={errors.lastName}
+                            />
+                            <InputField
+                                id="phone-number"
+                                label="رقم الهاتف"
+                                required
+                                placeholder="رقم هاتفك"
+                                name="phoneNumber"
+                                value={formData.phoneNumber}
+                                onChange={handleInputChange}
+                                error={errors.phoneNumber}
+                            />
+                        </div>
+                    </fieldset>
+                    {/* Shipping Information Section */}
+                    <fieldset>
+                        <legend className="text-lg font-semibold mb-2">معلومات الشحن</legend>
+                        <div className="grid grid-cols-2 gap-4">
+                            <SelectField
+                                id="wilaya"
+                                label="الولاية"
+                                required
+                                name="wilaya"
+                                options={
+                                    isLoadingWilayas
+                                        ? [{ value: '', label: '...جارٍ التحميل' }]
+                                        : [
+                                            { value: '', label: '_اختر ولايتك_' },
+                                            ...wilayas.map((wilaya) => ({
+                                                value: wilaya.wilayaCode,
+                                                label: `${wilaya.wilayaCode}- ${wilaya.wilayaName}`
+                                            }))
+                                        ]
+                                }
+                                value={formData.wilaya}
+                                handleWilayaChange={ handleWilayaChange }
+                                error={errors.wilaya}
+                            />
+                            <SelectField
+                                id="city"
+                                label="البلدية"
+                                required
+                                name="city"
+                                options={
+                                    isLoadingCities
+                                        ? [{ value: '', label: '...جارٍ التحميل' }]
+                                        : [
+                                            { value: '', label: '_اختر بلديتك_' },
+                                            ...communes.map((commune) => ({
+                                                value: commune.id,
+                                                label: commune.communeName
+                                            }))
+                                        ]
+                                }
+                                handleChange={handleInputChange}
+                                value={formData.city}
+                                error={errors.city}
+                            />
+                            <InputField
+                                id="address"
+                                label="العنوان"
+                                required
+                                placeholder="عنوانك"
+                                name="address"
+                                value={formData.address}
+                                onChange={handleInputChange}
+                                error={errors.address}
+                            />
+                        </div>
+                    </fieldset>
+                    <fieldset className="mb-6">
+                        <legend className="text-lg font-semibold mb-2">معلومات إضافية</legend>
+                        <div className="grid grid-cols-2 gap-4">
+                            <SelectField
+                                id="color"
+                                label="اللون"
+                                required
+                                name="color"
+                                options={[
+                                    ...[{ value: '', label: '_اختر اللون_' }],
+                                    ...colors.map(color => ({value:color, label:color}))
+                                ]}
+                                handleChange={handleInputChange}
+                                value={formData.color}
+                                error={errors.color}
+                            />
                             {
-                                isSubmitting ? (
-                                    <span className="animate-pulse">...جاري الإرسال</span>
-                                ) : (
-                                    <>
-                                        <p>إرسال الطلبية</p>
-                                        <IoSend />
-                                    </>
-                                ) 
+                                sizes.length > 0 && (
+                                    <SelectField
+                                        id="size"
+                                        label="المقاس"
+                                        required
+                                        name="size"
+                                        options={[
+                                            ...[{ value: '', label: '_اختر المقاس_' }],
+                                            ...sizes.map(size => ({ value: size, label: size }))
+                                        ]}
+                                        handleChange={handleInputChange}
+                                        value={formData.size}
+                                        error={errors.size}
+                                    />
+                                )
                             }
-                        </button>
-                    </form>
-                </div>
-            
-            }
+                                <InputField
+                                    id="quantity"
+                                    label="الكمية"
+                                    required
+                                    placeholder="أدخل الكمية"
+                                    name="quantity"
+                                    value={String(formData.quantity)}
+                                    onChange={
+                                        (e) => {
+                                            const value = Math.max(1, Number(e.target.value));
+                                            setFormData({ ...formData, quantity: value });
+                                        }
+                                    }
+                                    error={errors.quantity}
+                                    type="number"
+                                    
+                                />
+                        </div>
+                    </fieldset>
+                    <div className="text-lg my-4">
+                        إجمالي السعر: <span className="font-semibold text-xl text-[var(--dark-red)]">{totalPrice.toLocaleString()} د.ج</span>
+                    </div>
+                    <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className={`
+                            flex flex-row-reverse gap-2 items-center rounded my-4 sm:my-8 justify-center text-center py-3 w-full 
+                            ${isSubmitting ? 'bg-[var(--blue)]/70 cursor-not-allowed' : 'cursor-pointer hover:bg-[var(--blue)]/90'} 
+                            bg-[var(--blue)] text-[var(--light)]
+                        `}
+                    >
+
+                        {
+                            isSubmitting ? (
+                                <span className="animate-pulse">...جاري الإرسال</span>
+                            ) : (
+                                <>
+                                    <p>إرسال الطلبية</p>
+                                    <IoSend />
+                                </>
+                            ) 
+                        }
+                    </button>
+                </form>
+            </div>
         </div>
     );
 }

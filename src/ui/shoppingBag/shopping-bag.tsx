@@ -2,7 +2,7 @@
 import useFromStore from "@/lib/hooks/useFromStore";
 import { useCartStore } from "@/lib/store/use-product-store";
 import { useRef } from "react";
-import { PiShoppingBagOpenLight } from "react-icons/pi";
+import { GiShoppingCart } from "react-icons/gi";
 import ShoppingBagDrawer from "./shopping-bag-drawer";
 
 export default function ShoppingBag() {
@@ -37,7 +37,7 @@ export default function ShoppingBag() {
                 "
                 data-drawer-ignore
             >
-                <PiShoppingBagOpenLight className="text-2xl" />
+                <GiShoppingCart className="text-2xl" />
                 {!!totalItems && totalItems > 0 && (
                     <div
                         className="

@@ -10,6 +10,7 @@ import { z } from "zod";
 import { useCartStore } from "@/lib/store/use-product-store";
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
+import SuccessModel from "./success-model";
 
 // Define the Zod schema for validation
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
@@ -61,6 +62,7 @@ export default function OrderForm() {
     const [isLoadingWilayas, setIsLoadingWilayas] = useState(false);
     const [isLoadingCities, setIsLoadingCities] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
 
 
     useEffect(() => {
@@ -119,7 +121,7 @@ export default function OrderForm() {
             });
     
             if (response.ok) {
-                toast.success("تم إرسال طلبك بنجاح");
+                setShowSuccessModal(true);
     
                 // Clear the form and reset the cart
                 setFormData({
@@ -153,7 +155,10 @@ export default function OrderForm() {
 
     return (
         <div className="">
-            <ToastContainer/>
+            <SuccessModel
+                showSuccessModal={showSuccessModal}
+                setShowSuccessModal={setShowSuccessModal}
+            />
             {
                 totalItems && (
                     <div>

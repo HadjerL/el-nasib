@@ -8,7 +8,7 @@ export default function CategoriesGrid(props: { categories : TProductCategory[]}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 p-4 sm:p-8 ">
             {categories.map((category) => (
                 <Link 
-                    href={`/products?category=${category.id}`}
+                    href={`/products?category=${category.name}`}
                     key={category.id}
                     className="text-center border"
                 >
