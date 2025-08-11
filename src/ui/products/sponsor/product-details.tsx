@@ -1,9 +1,7 @@
-import { Dispatch, SetStateAction, useRef, useState } from "react";
-import { useCartStore } from "@/lib/store/use-product-store";
-import { ToastContainer, toast } from 'react-toastify';
+import { Dispatch, SetStateAction } from "react";
+import { ToastContainer } from 'react-toastify';
 import { TProductWithAll } from "@/lib/db/products";
 import 'react-toastify/dist/ReactToastify.css';
-import { Product } from "@/lib/type";
 import Image from "next/image";
 import Link from "next/link";
 import OrderForm from "@/ui/products/sponsor/order-form";
@@ -22,9 +20,6 @@ export default function ProductDetails(props: {
 ){
     
     const { product, setImages, setColors, colors } = props;
-    const [quantity, setQuantity] = useState<number>(1);
-    const quantityInputRef = useRef<HTMLInputElement>(null);
-    const [errorMessage, setErrorMessage] = useState<string>("");
     
     // Ensure discounts is always an array
     const discounts = (product?.productsToDiscounts ?? [])
@@ -32,93 +27,6 @@ export default function ProductDetails(props: {
     .filter((dis) => dis.isActivated);
     
     const totalDiscount = Math.max(...(discounts.map((d) => d.discount) || [0]), 0);
-    
-    const addToCart = useCartStore(state => state.addToCart);
-    const toggleDrawer = useCartStore(state => state.toggleDrawer);
-
-    const getSelectedColor = () => {
-        return colors.filter(color => color.isActive).map(color => color.colorName);
-    };
-
-    const getSelectedSize = () => {
-        // If product has no sizes, return a default value
-        if (!product?.productsToSizes || product.productsToSizes.length === 0) {
-            return "غير محدد";
-        }
-        
-        const sizeSelect = document.getElementById("size") as HTMLSelectElement;
-        return sizeSelect?.value || '';
-    };
-
-    const handleAddToShoppingBag = () => {
-        const selectedColor = getSelectedColor()[0];
-        const selectedSize = getSelectedSize();
-
-        if (!selectedColor) {
-            setErrorMessage("يرجى اختيار اللون.");
-            return;
-        }
-
-        if (!selectedSize) {
-            setErrorMessage("يرجى اختيار المقاس.");
-            return;
-        }
-
-        setErrorMessage(""); // Clear error message
-
-        const url = product?.productsToColors?.find(colorRelation => (
-            colorRelation.color.name === selectedColor
-        ))?.images.find(image => (
-            image.isMain
-        ))?.url || '/products/product-details-ph/main.jpg';
-
-        const productItem: Product = {
-            id: product?.id || '',
-            name: product?.name || '',
-            price: totalDiscount > 0 
-                ? (product?.price ?? 0) - Math.round(((product?.price ?? 0) * totalDiscount) / 100) 
-                : (product?.price ?? 0),
-            color: selectedColor,
-            size: selectedSize,
-            discountPercentage: totalDiscount,
-            brand: product?.brand.name || '',
-            thumbnail: url,
-        };
-        addToCart(productItem, quantity);
-        toast.success("تمت إضافة المنتج إلى الحقيبة بنجاح!");
-        toggleDrawer(true);
-    };
-
-    const handleQuantityIncrease = () => {
-        if (quantityInputRef.current) {
-            const quantity = Number(quantityInputRef.current.value);
-            quantityInputRef.current.value = (quantity + 1).toString();
-            setQuantity(Number(quantityInputRef.current.value));
-        }
-    };
-
-    const handleQuantityDecrease = () => {
-        if (quantityInputRef.current) {
-            const quantity = Number(quantityInputRef.current.value);
-            if (quantity > 1) {
-                quantityInputRef.current.value = (quantity - 1).toString();
-                setQuantity(Number(quantityInputRef.current.value));
-            }
-        }
-    };
-
-    const handleQuantityChange = () => {
-        if (quantityInputRef.current) {
-            const quantity = Number(quantityInputRef.current.value);
-            setQuantity(quantity);
-        }
-    };
-
-    const handleSelectChange = (value: string) => {
-        if(value){
-            setErrorMessage('')
-        }
-    }
 
     if (!product) {
         return <p className="text-red-500">المنتج غير موجود.</p>;

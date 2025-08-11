@@ -11,9 +11,9 @@ const [loading, setLoading] = useState(true);
 
     return (
         <div className="relative">
-        {/* {loading && (
-            // <div className="absolute inset-0 animate-pulse bg-red-200" />
-        )} */}
+        {loading && (
+            <div className="absolute inset-0 animate-pulse bg-red-200" />
+        )}
         <Image
             src={src}
             alt={alt}

@@ -1,13 +1,15 @@
-// pages/api/test.ts
-import type { NextApiRequest, NextApiResponse } from "next";
+// app/api/test/route.ts
 import { logMessage, logError } from "@/lib/logger";
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+export async function GET() {
     try {
         logMessage("API /test called");
         throw new Error("Something went wrong!");
     } catch (err) {
         logError(err);
-        res.status(500).json({ error: "Internal Server Error" });
+        return new Response(
+        JSON.stringify({ error: "Internal Server Error" }),
+        { status: 500 }
+        );
     }
 }

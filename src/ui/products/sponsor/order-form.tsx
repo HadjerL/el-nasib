@@ -57,7 +57,6 @@ export default function OrderForm({
     product: TProductWithAll | undefined,
 }) {
     const addTocart = useCartStore(state => state.addToCart);
-    const totalItems = useCartStore(state => state.totalItems);
     const clearCart = useCartStore(state => state.clearCart)
     const [wilayas, setWilayas] = useState<TWilaya[]>([]);
     const [communes, setCommunes] = useState<TCity[]>([]);
