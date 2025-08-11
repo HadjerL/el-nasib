@@ -1,6 +1,7 @@
 export { productsToCategories, productsToCategoriesRelations } from "@/drizzle/schema/product/product-to-categories"
 export { productsToDiscounts, productsToDiscountsRelations } from "@/drizzle/schema/product/product-to-discounts"
 export { productInventories, productInventoryRelations } from "@/drizzle/schema/product/product-inventories";
+export { productSizeGroups, productSizeGroupRelations } from "@/drizzle/schema/product/product-size-groups";
 export { productCategories, productCategoryRelations } from "@/drizzle/schema/product/product-categories";
 export { productsToColors, productsToColorsRelations } from "@/drizzle/schema/product/product-to-colors"
 export { productDiscounts, productDiscountRelations } from "@/drizzle/schema/product/product-discounts";
