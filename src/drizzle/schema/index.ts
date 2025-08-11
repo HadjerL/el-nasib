@@ -14,6 +14,6 @@ export { productSizes, productSizesRelations } from "@/drizzle/schema/product/pr
 export { products, productRelations } from "@/drizzle/schema/product/products";
 export { wilayas, wilayaRelations } from "@/drizzle/schema/order/wilaya"
 export { sellingPoints } from "@/drizzle/schema/store/selling-points";
-export { cities, cityRelations} from "@/drizzle/schema/order/city"
 export { orders, orderRelation } from "@/drizzle/schema/order/order"
+export { cities, cityRelations} from "@/drizzle/schema/order/city"
 export { users } from "@/drizzle/schema/users/users"

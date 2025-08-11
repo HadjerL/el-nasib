@@ -8,6 +8,13 @@
       "when": 1747086531104,
       "tag": "0000_optimal_scorpion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1754952172968,
+      "tag": "0001_thick_boom_boom",
+      "breakpoints": true
     }
   ]
 }
