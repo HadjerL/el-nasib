@@ -12,7 +12,6 @@ import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { TProductWithAll } from "@/lib/db/products";
 import { Product } from "@/lib/type";
-import Link from "next/link";
 import SuccessModel from "@/ui/order/success-model";
 
 // Define the Zod schema for validation
@@ -210,6 +209,7 @@ export default function OrderForm({
 
     return (
         <div className="">
+            <ToastContainer />
             <SuccessModel
                 showSuccessModal={showSuccessModal}
                 setShowSuccessModal={setShowSuccessModal}
