@@ -16,10 +16,12 @@ export async function PUT(
     try {
         // Parse form data
         const name = formData.get('name') as string;
+        const sizeGroupId = formData.get('groupSizeId') as string;
         
         // Validate and update size
         const validatedData = NewProductSizeSchema.parse({
             name,
+            sizeGroupId,
         });
         
         const updatedSize = await db

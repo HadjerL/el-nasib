@@ -8,10 +8,12 @@ export async function POST(request: Request) {
     try {
         // Parse form data
         const name = formData.get('name') as string;
+        const sizeGroupId = formData.get('sizeGroupId') as string;
 
         // Validate and create size
         const validatedData = NewProductSizeSchema.parse({
             name,
+            sizeGroupId,
         });
 
         const newSize = await db

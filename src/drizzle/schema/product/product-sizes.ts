@@ -29,6 +29,7 @@ export const productSizesRelations = relations(productSizes, ({many, one}) => ({
 export const ProductSizeSchema = createSelectSchema(productSizes);
 export const NewProductSizeSchema = createInsertSchema(productSizes).pick({
     name: true,
+    sizeGroupId: true,
 });
 
 export type TProductSize = zod.infer<typeof ProductSizeSchema>;

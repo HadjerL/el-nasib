@@ -1,8 +1,8 @@
 import { TProductSize } from "@/drizzle/schema/product/product-sizes";
 import { db } from "@/drizzle/db"
-import SizeCards from "./size-cards";
+import SizeCards from "@/ui/dashboard/sizes/size-cards";
 import { Suspense } from "react";
-import ColorSkeleton from "../colors/color-skeleton";
+import ColorSkeleton from "@/ui/dashboard/colors/color-skeleton";
 
 
 export default async function SizeGrid(props:{

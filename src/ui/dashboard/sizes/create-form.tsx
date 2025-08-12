@@ -56,8 +56,8 @@ export default function CreateForm({size}:{
                 console.log("🚀 ~ onSubmit ~ result:", result)
                 toast.success(
                     size 
-                        ? 'La couleur a été mise à jour avec succès'
-                        : 'La couleur a été créée avec succès'
+                        ? 'La taille a été mise à jour avec succès'
+                        : 'La taille a été créée avec succès'
                 );
                 if (!size) {
                     form.reset();
