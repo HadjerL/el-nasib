@@ -1,7 +1,6 @@
 'use client'
 
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { TProductSize } from "@/drizzle/schema/product/product-sizes";
 import { toast, ToastContainer } from "react-toastify";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from "react-hook-form";
 import { z } from "zod"
 import { useState } from "react";
+import { TProductSizeGroup } from "@/drizzle/schema/product/product-size-groups";
 
 
 const sizeSchema = z.object({
@@ -20,15 +20,15 @@ const sizeSchema = z.object({
 });
 
 
-export default function CreateForm({size}:{
-    size?: TProductSize
+export default function CreateForm({sizeGroup}:{
+    sizeGroup?: TProductSizeGroup
 }){
 
     const router = useRouter();
     const form = useForm<z.infer<typeof sizeSchema>>({
         resolver: zodResolver(sizeSchema),
         defaultValues: {
-            name: size?.name || "",
+            name: sizeGroup?.name || "",
         },
     });
 
@@ -41,12 +41,12 @@ export default function CreateForm({size}:{
         formData.append('name', values.name);
 
         try {
-            const url = size 
-                ? `/api/size-groups/${size.id}`
+            const url = sizeGroup
+                ? `/api/size-groups/${sizeGroup.id}`
                 : '/api/size-groups';
-            
-            const method = size ? 'PUT' : 'POST';
-            
+
+            const method = sizeGroup ? 'PUT' : 'POST';
+
             const response = await fetch(url, {
                 method,
                 body: formData,
@@ -55,11 +55,11 @@ export default function CreateForm({size}:{
                 const result = await response.json();
                 console.log("🚀 ~ onSubmit ~ result:", result)
                 toast.success(
-                    size 
+                    sizeGroup
                         ? 'Le groupe de taille a été mise à jour avec succès'
                         : 'Le groupe de taille a été créé avec succès'
                 );
-                if (!size) {
+                if (!sizeGroup) {
                     form.reset();
                 }
                 router.push('/managingCenter/dashboard/size-groups');
@@ -92,7 +92,7 @@ export default function CreateForm({size}:{
                 />
                 <Button className="cursor-pointer" type="submit" disabled={loading}>
                     {
-                        !size ?
+                        !sizeGroup ?
                         loading ? "Création en cours..." : "Créer" 
                         : loading ? "Modification en cours..." : "Modifier"
                     }

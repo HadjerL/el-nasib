@@ -12,10 +12,10 @@ export async function deleteColorWithId(id: string) {
             .where(eq(productSizes.id, id))
             .returning();
         
-        revalidatePath('/managingCenter/dashboard/colors');
+        revalidatePath('/managingCenter/dashboard/sizes');
         return { success: true };
     } catch (error) {
-        console.error("Error deleting color:", error);
+        console.error("Error deleting size:", error);
         return { success: false, error: error instanceof Error ? error.message : 'Unknown error' };
     }
 }

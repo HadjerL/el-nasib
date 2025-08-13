@@ -8,7 +8,7 @@ export const metadata = {
     openGraph: {
         title: 'Modifier une taille | Tableau de bord',
         description: 'Modifiez les détails d\'une taille existante pour les vêtements disponibles sur le site En Nasib.',
-        url: 'https://annassib.com/managingCenter/sizes/edit',
+        url: 'https://annassib.com/managingCenter/sizes/[id]/edit',
         siteName: 'النصيب',
         locale: 'fr_FR',
     },
