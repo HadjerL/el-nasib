@@ -13,10 +13,13 @@ export default async function SizeGroupGrid(props:{
     let sizeGroups: TProductSizeGroup[] | [] =[];
     if (query){
         sizeGroups = await db.query.productSizeGroups.findMany({
-            where: (size, {like})=>(like(size.name, `%${query}%`))
+            where: (sizeGroup, {like})=>(like(sizeGroup.name, `%${query}%`)),
+            orderBy: (sizeGroup, {desc}) => desc(sizeGroup.createdAt)
         })
     } else {
-        sizeGroups = await db.query.productSizeGroups.findMany();
+        sizeGroups = await db.query.productSizeGroups.findMany({
+            orderBy: (sizeGroup, {desc})=>desc(sizeGroup.createdAt)
+        });
     }
     return(
         <div className="flex flex-col items-center gap-4">
