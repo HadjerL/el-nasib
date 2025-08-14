@@ -20,10 +20,10 @@ export default function SellingPointCard(props:{ sellingPoint: TSellingPoint }){
                         <IoLogoWhatsapp className="text-xl"/>
                         <p className="text-sm sm:text-base" dir="ltr">{sellingPoint.phoneNumber}</p>
                     </div>
-                    <div className="flex flex-row items-start justify-center sm:gap-1">
+                    {/* <div className="flex flex-row items-start justify-center sm:gap-1">
                         <MdOutlineMailOutline className="text-xl"/>
                         <p className="text-sm sm:text-base" dir="ltr">{sellingPoint.email}</p>
-                    </div>
+                    </div> */}
                 </div>
                 {/* {!!sellingPoint.email && <p>{sellingPoint.email}</p>} */}
             </div>

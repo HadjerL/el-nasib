@@ -1,4 +1,3 @@
-import { productsToSizes } from "@/drizzle/schema/product/product-to-sizes";
 import { pgTable, uuid, varchar, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 import { relations } from "drizzle-orm";

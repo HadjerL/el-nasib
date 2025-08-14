@@ -1,4 +1,3 @@
-import { CreateButton } from "@/ui/dashboard/common/buttons";
 import SizeGrid from "@/ui/dashboard/sizes/size-grid";
 import Search from "@/ui/dashboard/common/search";
 import { Suspense } from "react";

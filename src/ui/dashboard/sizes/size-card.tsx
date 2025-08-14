@@ -1,5 +1,5 @@
 import { productSizes, TProductSize } from "@/drizzle/schema/product/product-sizes";
-import { DeleteButton, UpdateButton } from "../common/buttons";
+import { DeleteButton } from "../common/buttons";
 import { Card, CardContent } from "@/components/ui/card";
 import { revalidatePath } from "next/cache";
 import { db } from "@/drizzle/db";
