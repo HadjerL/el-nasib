@@ -34,10 +34,10 @@ export default async function page(props: {
     return (
         <div className="mt-14 sm:mt-22">
             <ProductDetailSection product={product}/>
-            <SuggestionsSection product={product}/>
             <Suspense fallback={<CarouselSkeleton/>}>
                 <ProductSection/>
             </Suspense>
+            <SuggestionsSection product={product}/>
         </div>
     );
 }
