@@ -1,0 +1,1 @@
+ALTER TABLE "selling_points" DROP CONSTRAINT "selling_points_email_unique";

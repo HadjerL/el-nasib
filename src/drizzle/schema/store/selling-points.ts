@@ -8,7 +8,7 @@ export const sellingPoints = pgTable("selling_points", {
     location: varchar("location",{ length: 255}).notNull(),
     gmUrl: varchar("google_map_url", { length: 500 }).notNull(),
     phoneNumber: varchar("phone_number", { length: 15 }),
-    email: varchar("email", { length: 255 }).unique(),
+    email: varchar("email", { length: 255 }),
     createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { 
         mode: "string" 

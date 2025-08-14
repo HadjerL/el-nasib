@@ -12,7 +12,7 @@ import { ordersToProducts } from "../order/orders-to-products";
 export const products = pgTable("products", {
     id: uuid("id").defaultRandom().primaryKey(),
     brandId: uuid("brand_id").references(()=> productBrands.id, {onDelete: "cascade"}).notNull(),
-    name: varchar("name", { length: 255 }).notNull().unique(),
+    name: varchar("name", { length: 255 }).notNull(),
     description: varchar("description", { length: 500 }),
     price: integer("price").notNull(),
     createdAt: timestamp("created_at", { 
