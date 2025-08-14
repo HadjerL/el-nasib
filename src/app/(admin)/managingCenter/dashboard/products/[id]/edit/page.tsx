@@ -21,13 +21,24 @@ export default async function page(props: {
 }){
     const params = await props.params;
     const id = params?.id || '';
-    const brands = await db.query.productBrands.findMany();
-    const categories = await db.query.productCategories.findMany();
-    const sizes = await db.query.productSizes.findMany();
-    const colors = await db.query.productColors.findMany();
+    const brands = await db.query.productBrands.findMany({
+        orderBy: (brand, { asc }) => asc(brand.name)
+    });
+    const categories = await db.query.productCategories.findMany({
+        orderBy: (category, { asc }) => asc(category.name)
+    });
+    const sizes = await db.query.productSizes.findMany({
+        orderBy: (size, { asc }) => [asc(size.sizeGroupId), asc(size.name)]
+    });
+    const colors = await db.query.productColors.findMany({
+        orderBy: (color, { asc }) => asc(color.name)
+    });
     const discounts = await db.query.productDiscounts.findMany({
         where: (discount, {eq}) => eq(discount.isActivated, true)
-    })
+    });
+    const sizeGroups = await db.query.productSizeGroups.findMany({
+        orderBy: (sizeGroup, { asc }) => asc(sizeGroup.name)
+    });
     const product = await getProductById(id);
 
     return(
@@ -52,6 +63,7 @@ export default async function page(props: {
                 colors={colors}
                 sizes={sizes}
                 discounts={discounts}
+                sizeGroups={sizeGroups}
             />
         </section>
     )

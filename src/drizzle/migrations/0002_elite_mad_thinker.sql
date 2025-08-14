@@ -1,0 +1,1 @@
+ALTER TABLE "product_sizes" ALTER COLUMN "size_group_id" DROP NOT NULL;

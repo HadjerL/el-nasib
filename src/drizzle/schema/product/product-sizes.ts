@@ -8,7 +8,7 @@ import { productSizeGroups } from "./product-size-groups";
 export const productSizes = pgTable("product_sizes", {
     id: uuid("id").defaultRandom().primaryKey(),
     name: varchar("name", { length: 255 }).notNull().unique(),
-    sizeGroupId: uuid("size_group_id").references(() => productSizeGroups.id, { onDelete: "cascade" }).notNull(),
+    sizeGroupId: uuid("size_group_id").references(() => productSizeGroups.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at", {
         mode: "string"
     }).notNull().defaultNow(),

@@ -224,7 +224,7 @@ export async function getProductPages(
         where: (product, { like, or, exists, and, eq, lte }) => {
             const orConditions = or(
                 like(sql`LOWER(${product.name})`, `%${term.toLowerCase()}%`),
-                like(sql`LOWER(product.description)`, `%${term.toLowerCase()}%`),
+                like(sql`LOWER(${product.description})`, `%${term.toLowerCase()}%`),
                 exists(
                     db.select()
                         .from(productBrands)

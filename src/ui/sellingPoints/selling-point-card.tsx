@@ -1,5 +1,4 @@
 import { TSellingPoint } from "@/drizzle/schema/store/selling-points";
-import { MdOutlineMailOutline } from "react-icons/md";
 import { IoLocationOutline } from "react-icons/io5";
 import { IoLogoWhatsapp } from "react-icons/io5";
 

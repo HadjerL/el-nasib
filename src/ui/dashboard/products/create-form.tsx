@@ -22,6 +22,7 @@ import { useCallback, useEffect, useState } from "react"
 import { ColorImageUploads } from "./color-uploads"
 import 'react-toastify/dist/ReactToastify.css';
 import { useRouter } from "next/navigation"
+import { TProductSizeGroup } from "@/drizzle/schema/product/product-size-groups"
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -39,6 +40,7 @@ const productSchema = z.object({
     price: z.number().positive('Le prix doit être supérieur à 0.').min(0.01, 'Le prix minimum est 0.01.'),
     brandId: z.string().optional(),
     categoryIds: z.array(z.string().uuid()).optional(),
+    sizeGroupId: z.string().uuid().optional(),
     sizeIds: z.array(z.string().uuid()).optional(),
     discountIds: z.array(z.string().uuid()).optional(), 
     principleColorId: z.string().optional(),
@@ -79,13 +81,15 @@ export default function CreateForm({
     sizes,
     colors,
     discounts,
+    sizeGroups,
 }: {
     product?: TProductWithAll, 
     brands: TProductBrand[],
     categories: TProductCategory[],
     sizes: TProductSize[],
     colors: TProductColor[],
-    discounts: TProductDiscount[]
+    discounts: TProductDiscount[],
+    sizeGroups: TProductSizeGroup[]
 }) {
     const initialProductCategories = product?.productsToCategories.map(categoryRelation => ({
         id: categoryRelation.category.id,
@@ -273,6 +277,7 @@ export default function CreateForm({
 
     const {
         selections: selectedSizes,
+        setSelections: setSelectedSizes,
         addSelection: addSize,
         removeSelection: removeSize
     } = useSelections(initialProductsizes)
@@ -283,6 +288,8 @@ export default function CreateForm({
         removeSelection: removeDiscount
     } = useSelections(initialProductDiscounts)
 
+    const [sizeOptions, setSizeOptions] = useState<TProductSize[]>(sizes)
+
     const form = useForm<z.infer<typeof productSchema>>({
         resolver: zodResolver(productSchema),
         defaultValues: {
@@ -291,6 +298,7 @@ export default function CreateForm({
             price: Number(product?.price) || 0,
             brandId: product?.brandId || "",
             categoryIds: initialProductCategories.map(productCategory => productCategory.id),
+            sizeGroupId: product?.productsToSizes[0].size.sizeGroupId || "",
             sizeIds: initialProductsizes.map(productSize => productSize.id),
             discountIds: initialProductDiscounts.map(productDiscount => productDiscount.id),
             principleColorId: initialPrincipleColorId,
@@ -518,23 +526,55 @@ export default function CreateForm({
                     items={selectedCategories}
                     onRemove={removeCategory}
                 />
-                
-                <SelectionField
-                    label="Tailles"
-                    placeholder="Séléctioner une taille à ajouter"
-                    value=""
-                    onChange={(val) => {
-                        const size = sizes.find(s => s.id === val)
-                        if (size) addSize(size.id, size.name)
-                    }}
-                    options={sizes}
-                    selectedOptions={selectedSizes}
-                />
-                <SelectedItems
-                    label="Tailles sélétionées"
-                    items={selectedSizes}
-                    onRemove={removeSize}
-                />
+
+
+                <h2 className="font-semibold mb-1">Tailles</h2> 
+                <div className="space-y-6 border rounded-lg p-4">
+
+                    <FormField
+                        control={form.control}
+                        name="sizeGroupId"
+                        render={({field}) => (
+                            <SelectionField
+                                label="Groupe de tailles"
+                                placeholder="Séléctioner un groupe de tailles"
+                                value={field.value || ''}
+                                onChange={(value) => {
+                                    const groupSizes = sizes.filter(size => size.sizeGroupId === value);
+
+                                    // Merge existing and new sizes without duplicates
+                                    setSelectedSizes((prev) => {
+                                        const newOnes = groupSizes.filter(
+                                        size => !prev.some(sel => sel.id === size.id)
+                                        );
+                                        return [...newOnes];
+                                    });
+
+                                    field.onChange(value);
+                                    setSizeOptions(groupSizes);
+                                }}
+                                options={sizeGroups}
+                                selectedOptions={[]}
+                            />
+                        )}
+                    />
+                    <SelectionField
+                        label="Tailles"
+                        placeholder="Séléctioner une taille à ajouter"
+                        value=""
+                        onChange={(val) => {
+                            const size = sizes.find(s => s.id === val)
+                            if (size) addSize(size.id, size.name)
+                        }}
+                        options={sizeOptions}
+                        selectedOptions={selectedSizes}
+                    />
+                    <SelectedItems
+                        label="Tailles sélétionées"
+                        items={selectedSizes}
+                        onRemove={removeSize}
+                    />
+                </div>
                 
                 <SelectionField
                     label="Promotion"

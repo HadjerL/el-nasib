@@ -15,6 +15,13 @@
       "when": 1754952172968,
       "tag": "0001_thick_boom_boom",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1755190528810,
+      "tag": "0002_elite_mad_thinker",
+      "breakpoints": true
     }
   ]
 }
