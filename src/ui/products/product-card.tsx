@@ -39,9 +39,13 @@ export default function ProductCard({ product }: { product: TRecentProduct }) {
             <div className="flex flex-col flex-grow gap-2 px-6 py-4">
                 <div className="pb-2 border-b">
                     <h2 className="text-lg flex-grow -mb-1">{product.name}</h2>
-                    <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
-                        <span className="text-[var(--text)]/90 text-xs hover:bg-gray-200 transition py-.5 rounded-full px-2">{product.brand.name}</span>
-                    </Link>
+                    {
+                        product.brand && product.brand.name && (
+                            <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
+                                <span className="text-[var(--text)]/90 text-xs hover:bg-gray-200 transition py-.5 rounded-full px-2">{product.brand.name}</span>
+                            </Link>
+                        )
+                    }
                 </div>
                 <div className="flex flex-wrap gap-1 py-1">
                     {product.productsToCategories.map((category, index) => (

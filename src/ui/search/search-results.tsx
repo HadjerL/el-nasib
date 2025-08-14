@@ -70,13 +70,21 @@ export default function SearchResults(props:{
                                                 border flex flex-row gap-3 sm:gap-5 items-enter
                                                 hover:bg-gray-50
                                             ">
-                                                <Image
-                                                    src={imageUrl}
-                                                    width={70}
-                                                    height={70}
-                                                    alt={`${product.name} thumbnail`}
-                                                    className="aspect-3/4 object-cover"
-                                                />
+                                                {
+                                                    imageUrl ? (
+                                                        <Image
+                                                            src={imageUrl}
+                                                            width={70}
+                                                            height={70}
+                                                            alt={`${product.name} thumbnail`}
+                                                            className="aspect-3/4 object-cover"
+                                                        />
+                                                    ) : (
+                                                        <div className="aspect-3/4 relative h-32 w-20 bg-gray-200 flex items-center justify-center">
+                                                            <p className="text-gray-500 w-full text-center">لا توجد صورة متاحة</p>
+                                                        </div>
+                                                    )
+                                                }
                                                 <div className="py-5 flex flex-col gap-1">
                                                     <p className="text-sm sm:text-base font-semibold">{product.name}</p>
                                                     <div className="flex flex-row gap-3 flex-wrap">

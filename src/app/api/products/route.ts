@@ -57,14 +57,22 @@ export async function POST(request: Request) {
             index++;
         }
         console.log("🚀 ~ POST ~ otherColors:", otherColors)
-        
-        // Validate product data
-        const validatedProduct = NewProductSchema.parse({
-            name,
-            description,
-            price,
-            brandId
-        });
+        let validatedProduct;
+        if(!!brandId){
+            // Validate product data
+            validatedProduct = NewProductSchema.parse({
+                name,
+                description,
+                price,
+                brandId
+            });
+        } else {
+            validatedProduct = NewProductSchema.omit({ brandId: true }).parse({
+                name,
+                description,
+                price,
+            });
+        }
 
         // Helper function to upload images
         const uploadImage = async (file: File) => {
@@ -187,7 +195,7 @@ export async function POST(request: Request) {
     } catch (error) {
         console.error(error);
         return NextResponse.json(
-            { error: "Erreur lors de la création du produit." },
+            { error: "Erreur lors de la création du produit." + error },
             { status: 500 }
         );
     }

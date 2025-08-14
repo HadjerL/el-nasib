@@ -69,13 +69,21 @@ export async function PUT(
             index++;
         }
         
-        // Validate product data
-        const validatedProduct = NewProductSchema.parse({
-            name,
-            description,
-            price,
-            brandId
-        });
+        let validatedProduct;
+        if(!!brandId){
+            validatedProduct = NewProductSchema.parse({
+                name,
+                description,
+                price,
+                brandId
+            });
+        } else {
+            validatedProduct = NewProductSchema.omit({ brandId: true }).parse({
+                name,
+                description,
+                price,
+            });
+        }
         
         // Helper function to upload images
         const uploadImage = async (file: File) => {

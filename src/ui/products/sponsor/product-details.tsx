@@ -64,11 +64,16 @@ export default function ProductDetails(props: {
                     </Link>
                 ))}
 
-                <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
-                    <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
-                        {product.brand.name}
-                    </p>
-                </Link>
+                {
+                    product.brand && product.brand.name && (
+                        <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
+                            <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
+                                {product.brand.name}
+                            </p>
+                        </Link>
+                    )
+                }
+
                 
             </div>
 

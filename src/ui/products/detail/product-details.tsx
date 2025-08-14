@@ -80,7 +80,7 @@ export default function ProductDetails(props: {
             color: selectedColor,
             size: selectedSize,
             discountPercentage: totalDiscount,
-            brand: product?.brand.name || '',
+            brand: product?.brand?.name || '',
             thumbnail: url,
         };
         addToCart(productItem, quantity);
@@ -154,11 +154,15 @@ export default function ProductDetails(props: {
                     </Link>
                 ))}
 
-                <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
-                    <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
-                        {product.brand.name}
-                    </p>
-                </Link>
+                {
+                    product.brand && product.brand.name && (
+                        <Link href={`/products?brand=${encodeURI(product.brand.name)}`}>
+                            <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
+                                {product.brand.name}
+                            </p>
+                        </Link>
+                    )
+                }
                 
             </div>
 
@@ -209,53 +213,55 @@ export default function ProductDetails(props: {
                 
                 <div className="flex flex-col gap-4">
 
-                    {
-                        colors.length > 1 ? (
-                            <h2 className="font-semibold">اختر اللون</h2>
-                        ) : (
-                            <h2 className="font-semibold">اللون</h2>
-                        )
-                    }
                     {colors.length > 0 && (
-                        <div className="flex flex-row gap-5 py-5 px-2 overflow-x-scroll overflow-y-hidden">
-                            {colors.map((color, index) => (
-                                color.url ? (
-                                    <div key={color.colorName+index} className="">
-                                        <div className="w-24 h-36 sm:w-24 sm:h-32 ">
-                                            <Image
-                                                src={color.url}
-                                                width={100}
-                                                height={100}
-                                                alt={`${color.colorName} option`}
-                                                className={`aspect-2/3 w-24 h-36 sm:w-24 sm:h-32 cursor-pointer border object-cover ${
-                                                    color.isActive ? 'border-[var(--text)] scale-110' : 'border-0 border-transparent'
-                                                }`}
-                                                onClick={() => handleActive(index)}
-                                            />
-                                        </div>
-                                        <p className={`text-center text-xs ${
-                                            color.isActive ? 'mt-3' : 'mt-1'
-                                        }`}>{color.colorName}</p>
-                                    </div>
+                        <div className="space-y-4">
+                            {
+                                colors.length > 1 ? (
+                                    <h2 className="font-semibold">اختر اللون</h2>
                                 ) : (
-                                    <div key={color.colorName+index}>
-                                        <div
-                                            key={color.colorName+index}
-                                            className={`
-                                                cursor-pointer flex flex-col items-center justify-center w-24 h-36 sm:h-32 border border-gray-300
-                                                ${color.isActive ? 'border-[var(--text)] scale-110' : 'border-0 border-transparent'}
-                                                
-                                                `}
-                                                onClick={() => handleActive(index)}
-                                        >
-                                            <p className="text-xs text-gray-400 text-center">لا توجد صورة لهذا اللون</p>
-                                        </div>
-                                        <p className={`text-center text-xs ${
-                                            color.isActive ? 'mt-3' : 'mt-1'
-                                        }`}>{color.colorName}</p>
-                                    </div>
+                                    <h2 className="font-semibold">اللون</h2>
                                 )
-                            ))}
+                            }
+                            <div className="flex flex-row gap-5 py-5 px-2 overflow-x-scroll overflow-y-hidden">
+                                {colors.map((color, index) => (
+                                    color.url ? (
+                                        <div key={color.colorName+index} className="">
+                                            <div className="w-24 h-36 sm:w-24 sm:h-32 ">
+                                                <Image
+                                                    src={color.url}
+                                                    width={100}
+                                                    height={100}
+                                                    alt={`${color.colorName} option`}
+                                                    className={`aspect-2/3 w-24 h-36 sm:w-24 sm:h-32 cursor-pointer border object-cover ${
+                                                        color.isActive ? 'border-[var(--text)] scale-110' : 'border-0 border-transparent'
+                                                    }`}
+                                                    onClick={() => handleActive(index)}
+                                                />
+                                            </div>
+                                            <p className={`text-center text-xs ${
+                                                color.isActive ? 'mt-3' : 'mt-1'
+                                            }`}>{color.colorName}</p>
+                                        </div>
+                                    ) : (
+                                        <div key={color.colorName+index}>
+                                            <div
+                                                key={color.colorName+index}
+                                                className={`
+                                                    cursor-pointer flex flex-col items-center justify-center w-24 h-36 sm:h-32 border border-gray-300
+                                                    ${color.isActive ? 'border-[var(--text)] scale-110' : 'border-0 border-transparent'}
+                                                    
+                                                    `}
+                                                    onClick={() => handleActive(index)}
+                                            >
+                                                <p className="text-xs text-gray-400 text-center">لا توجد صورة لهذا اللون</p>
+                                            </div>
+                                            <p className={`text-center text-xs ${
+                                                color.isActive ? 'mt-3' : 'mt-1'
+                                            }`}>{color.colorName}</p>
+                                        </div>
+                                    )
+                                ))}
+                            </div>
                         </div>
                     )}
                 </div>

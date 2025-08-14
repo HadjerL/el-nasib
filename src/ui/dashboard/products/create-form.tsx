@@ -38,9 +38,9 @@ const productSchema = z.object({
     name: z.string().min(1, 'Le nom est requis.').max(255, 'Le nom ne peut pas dépasser 255 caractères.'),
     description: z.string().max(500, 'La description ne peut pas dépasser 500 caractères.').optional(),
     price: z.number().positive('Le prix doit être supérieur à 0.').min(0.01, 'Le prix minimum est 0.01.'),
-    brandId: z.string().optional(),
+    brandId: z.string().optional().nullable(),
     categoryIds: z.array(z.string().uuid()).optional(),
-    sizeGroupId: z.string().uuid().optional(),
+    sizeGroupId: z.string().optional().nullable(),
     sizeIds: z.array(z.string().uuid()).optional(),
     discountIds: z.array(z.string().uuid()).optional(), 
     principleColorId: z.string().optional(),
@@ -298,7 +298,7 @@ export default function CreateForm({
             price: Number(product?.price) || 0,
             brandId: product?.brandId || "",
             categoryIds: initialProductCategories.map(productCategory => productCategory.id),
-            sizeGroupId: product?.productsToSizes[0].size.sizeGroupId || "",
+            sizeGroupId: product?.productsToSizes[0]?.size?.sizeGroupId || "",
             sizeIds: initialProductsizes.map(productSize => productSize.id),
             discountIds: initialProductDiscounts.map(productDiscount => productDiscount.id),
             principleColorId: initialPrincipleColorId,
@@ -359,6 +359,7 @@ export default function CreateForm({
         formData.append('description', values.description || '');
         formData.append('price', values.price.toString());
         formData.append('brandId', values.brandId || '');
+        formData.append('sizeGroupId', values.sizeGroupId || '');
         
         // Arrays of IDs
         formData.append('categoryIds', JSON.stringify(selectedCategories.map(c => c.id)));
