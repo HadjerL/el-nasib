@@ -51,35 +51,49 @@ export default function SearchResults(props:{
                         <div>
 
                             <ul className="max-h-50 overflow-y-scroll px-2 flex flex-col gap-3">
-                                {results.map((product) => (
-                                    <Link href={`/products/${product.id}`} key={product.id} >
-                                        <li 
-                                            className="
-                                            border flex flex-row gap-3 sm:gap-5 items-enter
-                                            hover:bg-gray-50
-                                        ">
-                                            <Image
-                                            src={'/products/product-details-ph/main.jpg'}
-                                            width={70}
-                                            height={70}
-                                            alt={`${product.name} thumbnail`}
-                                            />
-                                            <div className="py-5 flex flex-col gap-1">
-                                                <p className="text-sm sm:text-base font-semibold">{product.name}</p>
-                                                <div className="flex flex-row gap-3 flex-wrap">
-                                                    {product.productsToCategories.map((category) => (
-                                                        <div key={category.category.id} className="shrink-0">
-                                                            <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
-                                                                {category.category.name}
-                                                            </p>
-                                                        </div>
-                                                    ))}
+                                {results.map((product) => {
+
+                                    const imageUrl = product?.productsToColors?.find(colorRelation => (
+                                        colorRelation.isMain
+                                    ))?.images.find(image => (
+                                        image.isMain
+                                    ))?.url ?? '';
+
+                                    return (
+                                        <Link 
+                                            href={`/products/${product.id}`} 
+                                            key={product.id} 
+                                            onClick={() => setIsSearchInputOpen(false)}
+                                        >
+                                            <li
+                                                className="
+                                                border flex flex-row gap-3 sm:gap-5 items-enter
+                                                hover:bg-gray-50
+                                            ">
+                                                <Image
+                                                    src={imageUrl}
+                                                    width={70}
+                                                    height={70}
+                                                    alt={`${product.name} thumbnail`}
+                                                    className="aspect-3/4 object-cover"
+                                                />
+                                                <div className="py-5 flex flex-col gap-1">
+                                                    <p className="text-sm sm:text-base font-semibold">{product.name}</p>
+                                                    <div className="flex flex-row gap-3 flex-wrap">
+                                                        {product.productsToCategories.map((category) => (
+                                                            <div key={category.category.id} className="shrink-0">
+                                                                <p className="bg-gray-100 border border-gray-300 px-3 py-1 rounded-full text-xs hover:bg-gray-200 transition">
+                                                                    {category.category.name}
+                                                                </p>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                    <p className="text-sm sm:text-sm text-[var(--text)]/80">{product.brand?.name ?? ''}</p>
                                                 </div>
-                                                <p className="text-sm sm:text-sm text-[var(--text)]/80">{product.brand?.name ?? ''}</p>
-                                            </div>
-                                        </li>
-                                    </Link>
-                                ))}
+                                            </li>
+                                        </Link>
+                                    )}
+                                )}
                                 <Link 
                                     href={`/products?${params.toString()}`}
                                     className="

@@ -30,8 +30,8 @@ export async function searchProducts(term: string) {
     return db.query.products.findMany({
         where: (product, { like, or, exists, and, eq }) => 
             or(
-                like(product.name, `%${term}%`),
-                like(product.description, `%${term}%`),
+                like(sql`LOWER(${product.name})`, `%${term.toLowerCase()}%`),
+                like(sql`LOWER(${product.description})`, `%${term.toLowerCase()}%`),
 
                 exists(
                     db.select()
@@ -40,8 +40,8 @@ export async function searchProducts(term: string) {
                             and(
                                 eq(productBrands.id, product.brandId),
                                 or(
-                                    like(productBrands.name, `%${term}%`),
-                                    like(productBrands.description, `%${term}%`)
+                                    like(sql`LOWER(${productBrands.name})`, `%${term.toLowerCase()}%`),
+                                    like(sql`LOWER(${productBrands.description})`, `%${term.toLowerCase()}%`)
                                 )
                             )
                         )
@@ -55,8 +55,8 @@ export async function searchProducts(term: string) {
                             and(
                                 eq(productsToCategories.productId, product.id),
                                 or(
-                                    like(productCategories.name, `%${term}%`),
-                                    like(productCategories.description, `%${term}%`)
+                                    like(sql`LOWER(${productCategories.name})`, `%${term.toLowerCase()}%`),
+                                    like(sql`LOWER(${productCategories.description})`, `%${term.toLowerCase()}%`)
                                 )
                             )
                         )
@@ -68,7 +68,7 @@ export async function searchProducts(term: string) {
                         .where(
                             and(
                                 eq(productsToColors.productId, product.id),
-                                like(productColors.name, `%${term}%`)
+                                like(sql`LOWER(${productColors.name})`, `%${term.toLowerCase()}%`)
                             )
                         )
                 ),
@@ -79,7 +79,7 @@ export async function searchProducts(term: string) {
                         .where(
                             and(
                                 eq(productsToSizes.productId, product.id),
-                                like(productSizes.name, `%${term}%`)
+                                like(sql`LOWER(${productSizes.name})`, `%${term.toLowerCase()}%`)
                             )
                         )
                 )
@@ -87,7 +87,7 @@ export async function searchProducts(term: string) {
         with: {
             brand: true,
             productsToCategories: { with: { category: true } },
-            productsToColors: { with: { color: true } },
+            productsToColors: { with: { color: true, images: true } },
             productsToSizes: { with: { size: true } },
         },
         limit: 6,
@@ -223,8 +223,8 @@ export async function getProductPages(
     const searchedProducts = await db.query.products.findMany({
         where: (product, { like, or, exists, and, eq, lte }) => {
             const orConditions = or(
-                like(product.name, `%${term}%`),
-                like(product.description, `%${term}%`),
+                like(sql`LOWER(${product.name})`, `%${term.toLowerCase()}%`),
+                like(sql`LOWER(product.description)`, `%${term.toLowerCase()}%`),
                 exists(
                     db.select()
                         .from(productBrands)
@@ -232,8 +232,8 @@ export async function getProductPages(
                             and(
                                 eq(productBrands.id, product.brandId),
                                 or(
-                                    like(productBrands.name, `%${term}%`),
-                                    like(productBrands.description, `%${term}%`)
+                                    like(sql`LOWER(${productBrands.name})`, `%${term.toLowerCase()}%`),
+                                    like(sql`LOWER(${productBrands.description})`, `%${term.toLowerCase()}%`)
                                 )
                             )
                         )
@@ -246,8 +246,8 @@ export async function getProductPages(
                             and(
                                 eq(productsToCategories.productId, product.id),
                                 or(
-                                    like(productCategories.name, `%${term}%`),
-                                    like(productCategories.description, `%${term}%`)
+                                    like(sql`LOWER(${productCategories.name})`, `%${term.toLowerCase()}%`),
+                                    like(sql`LOWER(${productCategories.description})`, `%${term.toLowerCase()}%`)
                                 )
                             )
                         )
@@ -259,7 +259,7 @@ export async function getProductPages(
                         .where(
                             and(
                                 eq(productsToColors.productId, product.id),
-                                like(productColors.name, `%${term}%`)
+                                like(sql`LOWER(${productColors.name})`, `%${term.toLowerCase()}%`)
                             )
                         )
                 ),
@@ -270,7 +270,7 @@ export async function getProductPages(
                         .where(
                             and(
                                 eq(productsToSizes.productId, product.id),
-                                like(productSizes.name, `%${term}%`)
+                                like(sql`LOWER(${productSizes.name})`, `%${term.toLowerCase()}%`)
                             )
                         )
                 )
