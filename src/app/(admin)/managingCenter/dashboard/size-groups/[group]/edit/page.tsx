@@ -15,24 +15,24 @@ export const metadata = {
 }
 
 export default async function page(props: { 
-    params: Promise<{ id: string }>
+    params: Promise<{ group: string }>
 }){
     const params = await props.params;
-    const id = params?.id || '';
+    const group = params?.group || '';
     const sizeGroup = await db.query.productSizeGroups.findFirst({
-        where: (group, {eq}) => eq(group.id, id)
+        where: (sizeGroups, {eq}) => eq(sizeGroups.id, group)
     })
     return(
         <section>
             <div>
                 <Breadcrumb breadcrumbs={[
                     {
-                        label: 'Taille',
-                        href: '/managingCenter/dashboard/sizes'
+                        label: 'Groupe de tailles',
+                        href: '/managingCenter/dashboard/size-groups'
                     },
                     {
-                        label: 'Modifier une taille',
-                        href: '/managingCenter/dashboard/sizes/edit',
+                        label: 'Modifier un groupe de tailles',
+                        href: `/managingCenter/dashboard/size-groups/${group}/edit`,
                         active: true,
                     }
                 ]}/>

@@ -27,7 +27,7 @@ export default function SizeGroupCard({ sizeGroup }: { sizeGroup: TProductSizeGr
                 {/* Folder Container */}
                 <div className="bg-gray-200 rounded-b-lg shadow-md relative">
 
-                    <Link href={`/managingCenter/dashboard/size-groups/${sizeGroup.id}`}>
+                    <Link href={`/managingCenter/dashboard/size-groups/${sizeGroup.id}/sizes`}>
                         {/* Folder Tab */}
                         <div className="absolute -top-4 left-0 bg-gray-300 rounded-t-lg rounded-b-none px-4 py-1 shadow-sm">
                             <h3 className="text-sm font-semibold text-gray-800">{sizeGroup.name}</h3>

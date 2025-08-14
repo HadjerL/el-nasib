@@ -73,7 +73,7 @@ const items = [
   },
   {
     title: "Tailles", 
-    url: "/managingCenter/dashboard/sizes",
+    url: "/managingCenter/dashboard/size-groups",
     icon: MdPhotoSizeSelectSmall,
   },
   {

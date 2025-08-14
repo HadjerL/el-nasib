@@ -29,7 +29,7 @@ export default async function page(props: {
     return(
         <div className="w-full flex flex-col gap-8">
             <div>
-                <h1 className="font-semibold text-2xl">Taille</h1>
+                <h1 className="font-semibold text-2xl">Groupe de tailles</h1>
             </div>
             <div className="flex flex-col gap-4">
                 <div className="flex gap-2">

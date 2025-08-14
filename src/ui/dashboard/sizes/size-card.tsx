@@ -4,6 +4,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { revalidatePath } from "next/cache";
 import { db } from "@/drizzle/db";
 import { eq } from "drizzle-orm";
+import Link from "next/link";
+import { FaPencil } from "react-icons/fa6";
 
 export async function deleteColorWithId(id: string) {
     'use server';
@@ -21,7 +23,7 @@ export async function deleteColorWithId(id: string) {
 }
 
 export default function SizeCard(props:{
-    size: TProductSize
+    size: TProductSize,
 }){
     const { size } = props; 
     return(
@@ -30,7 +32,12 @@ export default function SizeCard(props:{
                 <div className="flex flex-col gap-4 p-2 items-center">
                     <h3 className="text-center text-lg font-semibold">{size.name}</h3>
                     <div className="flex flex-row gap-1 justify-end items-end w-full">
-                        <UpdateButton item='sizes' id={size.id}/>
+                        <Link
+                            href={`/managingCenter/dashboard/size-groups/${size.sizeGroupId}/sizes/${size.id}/edit`}
+                            className="rounded-md p-1"
+                        >
+                            <FaPencil className="w-5" />
+                        </Link>
                         <DeleteButton deleteFunction={deleteColorWithId} id={size.id}/>
                     </div>
                 </div>

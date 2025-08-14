@@ -20,7 +20,11 @@ const sizeSchema = z.object({
 });
 
 
-export default function CreateForm({size}:{
+export default function CreateForm({
+    group,
+    size
+}:{
+    group: string,
     size?: TProductSize
 }){
 
@@ -39,6 +43,7 @@ export default function CreateForm({size}:{
 
         const formData = new FormData();
         formData.append('name', values.name);
+        formData.append('sizeGroupId', group);
 
         try {
             const url = size 
@@ -62,7 +67,7 @@ export default function CreateForm({size}:{
                 if (!size) {
                     form.reset();
                 }
-                router.push('/managingCenter/dashboard/sizes');
+                router.push(`/managingCenter/dashboard/size-groups/${group}/sizes`);
                 router.refresh(); 
             }
         } catch (error) {
