@@ -179,38 +179,43 @@ export default function ProductDetails(props: {
             <div className="flex flex-col gap-4">
 
                 <div className="flex flex-col gap-2">
-                    <h2 className="font-semibold">المقاسات</h2>
-                    {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}
-                    {product.productsToSizes && product.productsToSizes.length > 0 ? (
-                        <select 
-                            name="size" 
-                            id="size"
-                            onChange={(e) => handleSelectChange(e.target.value)}
-                            className="
-                                w-full appearance-none border focus:ring-0 px-8 py-2
-                                focus:bg-gray-50 focus:outline-0 cursor-pointer
-                            "
-                        >
-                            <option value="">اختر المقاس المناسب</option>
-                            {product.productsToSizes.map((size, index) => (
-                                <option 
-                                    key={size.size.id+index} 
-                                    value={size.size.name}
-                                    className="w-full focus:ring-0 focus:outline-0"
-                                >
-                                    {size.size.name}
-                                </option>
-                            ))}
-                        </select>
-                    ) : (
-                        <div className="border px-8 py-2 bg-gray-50 text-gray-500">
-                            هذا المنتج لا يتوفر بمقاسات مختلفة
+                    {product.productsToSizes && product.productsToSizes.length > 0 && (
+                        <div className="space-y-5">
+                            <h2 className="font-semibold">المقاسات</h2>
+                            {errorMessage && <p className="text-red-500 text-sm">{errorMessage}</p>}
+                            <select 
+                                name="size" 
+                                id="size"
+                                onChange={(e) => handleSelectChange(e.target.value)}
+                                className="
+                                    w-full appearance-none border focus:ring-0 px-8 py-2
+                                    focus:bg-gray-50 focus:outline-0 cursor-pointer
+                                "
+                            >
+                                <option value="">اختر المقاس المناسب</option>
+                                {product.productsToSizes.map((size, index) => (
+                                    <option 
+                                        key={size.size.id+index} 
+                                        value={size.size.name}
+                                        className="w-full focus:ring-0 focus:outline-0"
+                                    >
+                                        {size.size.name}
+                                    </option>
+                                ))}
+                            </select>
                         </div>
-                    )}
+                    ) }
                 </div>
                 
                 <div className="flex flex-col gap-4">
-                    <h2 className="font-semibold">اختر اللون</h2>
+
+                    {
+                        colors.length > 1 ? (
+                            <h2 className="font-semibold">اختر اللون</h2>
+                        ) : (
+                            <h2 className="font-semibold">اللون</h2>
+                        )
+                    }
                     {colors.length > 0 && (
                         <div className="flex flex-row gap-5 py-5 px-2 overflow-x-scroll overflow-y-hidden">
                             {colors.map((color, index) => (
