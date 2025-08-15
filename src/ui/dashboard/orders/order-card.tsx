@@ -31,7 +31,7 @@ export default function OrderCard(props:{
             name: orderRelation.product?.name || "Unknown Product",
             price: orderRelation.product?.price || 0,
             discountPercentage: totalDiscount,
-            brand: orderRelation.product?.brand.name || "Unknown Brand",
+            brand: orderRelation.product?.brand?.name || "Unknown Brand",
             quantity: orderRelation.quantity,
             size: orderRelation.size,
             color: orderRelation.color,

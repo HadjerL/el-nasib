@@ -144,7 +144,7 @@ export default function OrderForm({
                 color: formData.color,
                 size: formData.size || "غير محدد",
                 discountPercentage: totalDiscount,
-                brand: product?.brand.name || '',
+                brand: product?.brand?.name || '',
                 thumbnail: url,
             }
             addTocart(productItem, Number(formData.quantity));

@@ -1,7 +1,7 @@
 'use server'
 
 import { statusSchema } from "@/ui/dashboard/orders/status-popup";
-import { orders, ordersToProducts } from "@/drizzle/schema";
+import { orders, ordersToProducts, products } from "@/drizzle/schema";
 import { users } from "@/drizzle/schema/users/users";
 import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
@@ -13,6 +13,7 @@ import { z } from "zod";
 import { redirect } from "next/navigation";
 import { createSession, decrypt, deleteSession } from "./session";
 import { cookies } from "next/headers";
+import { TProduct } from "@/drizzle/schema/product/products";
 
 export const deleteAdminWithId = async (id: string) => {
     try {
@@ -297,6 +298,22 @@ export async function getOrderCountByStatus(){
         console.log("🚀 ~ RadarChartStatutCommandes ~ orderByStatus:", orderByStatus)
         return orderByStatus;
     } catch (error) {
+        return { error: error instanceof Error ? error.message : 'Unknown error' };
+    }
+}
+
+
+export async function toggleShowOnHome(id: string, value: boolean) : Promise<TProduct | { error: string }> {
+    try{
+        const updatedProduct = await db
+            .update(products)
+            .set({ showOnHome: value })
+            .where(eq(products.id, id))
+            .returning();
+        revalidatePath('/managingCenter/dashboard/products');
+        return updatedProduct[0];
+    } catch (error) {
+        console.error("Error toggling showOnHome:", error);
         return { error: error instanceof Error ? error.message : 'Unknown error' };
     }
 }

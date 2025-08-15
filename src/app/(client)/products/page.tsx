@@ -63,7 +63,11 @@ export default async function page(props: {
     );
 
     const brands = Array.from(
-        new Set(searchedProducts.map((product) => product.brand.name))
+        new Set(
+            searchedProducts
+                .map((product) => product.brand?.name)
+                .filter((name): name is string => !!name)
+        )
     );
 
     const sizes = Array.from(

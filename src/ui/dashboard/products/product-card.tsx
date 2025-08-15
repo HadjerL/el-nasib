@@ -8,6 +8,7 @@ import { db } from "@/drizzle/db";
 import { eq } from "drizzle-orm";
 import { productImages, products, productsToCategories, productsToColors, productsToDiscounts, productsToSizes } from "@/drizzle/schema";
 import { revalidatePath } from "next/cache";
+import { toggleShowOnHome } from "@/lib/actions";
 
 async function deleteUploadedFile(url: string) {
     try {
@@ -124,9 +125,30 @@ export default function ProductCard(props:{
                             <p className="text-center text-sm text-gray-700">{product?.description}</p>
                         )
                     }
-                    <div className="flex flex-row gap-1 justify-end items-end w-full">
-                        <UpdateButton item='products' id={product?.id ?? ''}/>
-                        <DeleteButton deleteFunction={deleteProductWithId} id={product?.id ?? ''}/>
+                    <div className="flex justify-around items-center w-full py-3">
+                        <div>
+                            {product && (
+                                <form action={async () => {
+                                    'use server'
+                                    await toggleShowOnHome(product.id, !product.showOnHome);
+                                }}>
+                                    <button
+                                        type="submit"
+                                        className={`rounded-lg px-4 py-1 font-medium transition-colors duration-150 cursor-pointer ${
+                                            product.showOnHome
+                                                ? "bg-red-100 text-red-700 border border-red-300 hover:bg-red-200"
+                                                : "bg-blue-100 text-blue-700 border border-blue-300 hover:bg-blue-200"
+                                        } shadow-sm`}
+                                    >
+                                        <p className="text-xs">{product.showOnHome ? "Retirer de l'accueil" : "Ajouter à l'accueil"}</p>
+                                    </button>
+                                </form>
+                            )}
+                        </div>
+                        <div className="flex flex-row gap-1 justify-end items-center">
+                            <UpdateButton item='products' id={product?.id ?? ''}/>
+                            <DeleteButton deleteFunction={deleteProductWithId} id={product?.id ?? ''}/>
+                        </div>
                     </div>
                 </div>
             </CardContent>

@@ -1,6 +1,6 @@
 import { productsToDiscounts } from "@/drizzle/schema/product/product-to-discounts";
 import { productsToCategories } from "@/drizzle/schema/product/product-to-categories";
-import { timestamp, pgTable, uuid, varchar, integer } from "drizzle-orm/pg-core";
+import { timestamp, pgTable, uuid, varchar, integer, boolean } from "drizzle-orm/pg-core";
 import { productsToColors } from "@/drizzle/schema/product/product-to-colors";
 import { productsToSizes } from "@/drizzle/schema/product/product-to-sizes";
 import { productBrands } from "@/drizzle/schema/product/product-brand";
@@ -15,6 +15,7 @@ export const products = pgTable("products", {
     name: varchar("name", { length: 255 }).notNull().unique(),
     description: varchar("description", { length: 500 }),
     price: integer("price").notNull(),
+    showOnHome: boolean("show_on_home").notNull().default(false),
     createdAt: timestamp("created_at", { 
       mode: "string" 
     }).notNull().defaultNow(),

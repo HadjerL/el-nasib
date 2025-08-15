@@ -9,7 +9,7 @@ export default function SuggestionsSection(props: { product: TProductWithAll }){
     return(
         <section>
             <Suspense fallback={<CarouselSkeleton text="منتجات من نفس العلامة التجارية"/>}>
-                <SameBrand brandId={product?.brandId} id={product?.id}/>
+                <SameBrand brandId={product?.brandId ?? undefined} id={product?.id}/>
             </Suspense>
             <Suspense fallback={<CarouselSkeleton text="منتجات من نفس الفئة"/>}>
                 <SameCategories product={product}/>

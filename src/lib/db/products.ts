@@ -361,6 +361,7 @@ export type TRecentProduct = TRecentProducts extends Array<infer U> ? U : never;
 
 export async function getRecentProducts(limit: number = 20) {
     return db.query.products.findMany({
+        where: (products, {eq}) => eq(products.showOnHome, true),
         limit,
         with: {
             productsToDiscounts: { with: { discount: true },

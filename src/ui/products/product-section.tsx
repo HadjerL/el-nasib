@@ -5,7 +5,7 @@ import { GoArrowLeft } from "react-icons/go";
 
 
 export default async function ProductSection(){
-    const recentProducts = await getRecentProducts(10)
+    const recentProducts = await getRecentProducts()
     return(
         <section id="products" className="flex flex-col gap-4">
             <div className="flex flex-row justify-between py-4 px-6 sm:px-16">

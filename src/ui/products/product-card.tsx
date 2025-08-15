@@ -21,13 +21,13 @@ export default function ProductCard({ product }: { product: TRecentProduct }) {
                         src={image}
                         alt={product.name}
                         fill
-                        className="aspect-4/3 object-cover border-b border-b-[var(--text)]"
+                        className="aspect-square object-cover border-b border-b-[var(--text)]"
                         placeholder="blur"
                         blurDataURL="elementor-placeholder-image.png"
                     />
                 </Link>
             ):(
-                <div className="aspect-4/3 relative h-48 w-72 bg-gray-200 flex items-center justify-center">
+                <div className="aspect-square relative h-48 w-72 bg-gray-200 flex items-center justify-center">
                     <p className="text-gray-500">لا توجد صورة متاحة</p>
                 </div>
             )}
