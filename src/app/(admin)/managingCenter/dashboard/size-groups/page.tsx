@@ -12,7 +12,7 @@ export const metadata : Metadata = {
     openGraph: {
         title: 'Gestion des groupes de tailles | Tableau de bord',
         description: 'Gérez les groupes de tailles de vêtements disponibles sur le site En Nasib.',
-        url: 'https://annassib.com/managingCenter/size-groups',
+        url: 'https://annassib.com/managingCenter/dashboard/size-groups',
         siteName: 'النصيب',
         locale: 'fr_FR',
     },

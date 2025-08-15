@@ -15,7 +15,7 @@ export const metadata : Metadata = {
     openGraph: {
         title: 'Gestion des tailles | Tableau de bord',
         description: 'Gérez les tailles de vêtements disponibles sur le site En Nasib.',
-        url: 'https://annassib.com/managingCenter/sizes',
+        url: 'https://annassib.com/managingCenter/dashboard/sizes',
         siteName: 'النصيب',
         locale: 'fr_FR',
     },
