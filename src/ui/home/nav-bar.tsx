@@ -1,7 +1,7 @@
 import Image from "next/image";
 import NavLinks from "./nav-links"
 import Link from "next/link";
-import ShoppingBag from "../shoppingBag/shopping-bag";
+// import ShoppingBag from "../shoppingBag/shopping-bag";
 import Search from "../search/search";
 import { Suspense } from "react";
 // import Link from "next/link";
