@@ -1,5 +1,4 @@
 export const revalidate = 60;
-import ProductDetailSection from "@/ui/products/detail/product-detail-section";
 import SuggestionsSection from "@/ui/products/suggestions/suggestions-section";
 import CarouselSkeleton from "@/ui/products/products-skeleton";
 import ProductSection from "@/ui/products/product-section";
@@ -7,6 +6,7 @@ import { getProductById } from "@/lib/db/products";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import ProductDetailSection from "@/ui/products/sponsor/product-detail-section";
 
 export const metadata : Metadata = {
     title: 'تفاصيل المنتج',
@@ -34,10 +34,10 @@ export default async function page(props: {
     return (
         <div className="mt-14 sm:mt-22">
             <ProductDetailSection product={product}/>
+            <SuggestionsSection product={product}/>
             <Suspense fallback={<CarouselSkeleton/>}>
                 <ProductSection/>
             </Suspense>
-            <SuggestionsSection product={product}/>
         </div>
     );
 }

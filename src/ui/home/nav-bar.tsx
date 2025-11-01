@@ -30,7 +30,7 @@ export default function NavBar() {
                     <Suspense>
                         <Search/>
                     </Suspense>
-                    <ShoppingBag/>
+                    {/* <ShoppingBag/> */}
                 </div>
             </header>
             <header className="
@@ -54,7 +54,7 @@ export default function NavBar() {
                     <Suspense>
                         <Search/>
                     </Suspense>
-                    <ShoppingBag/>
+                    {/* <ShoppingBag/> */}
                 </div>
             </header>
         </>

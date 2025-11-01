@@ -27,8 +27,9 @@ const cartSchema = z.array(
 );
 
 const orderSchema = z.object({
-    firstName: z.string().min(1, "الاسم مطلوب").max(225, "الاسم طويل جدًا"),
-    lastName: z.string().min(1, "اللقب مطلوب").max(225, "اللقب طويل جدًا"),
+    // firstName: z.string().min(1, "الاسم مطلوب").max(225, "الاسم طويل جدًا"),
+    // lastName: z.string().min(1, "اللقب مطلوب").max(225, "اللقب طويل جدًا"),
+    fullName: z.string().min(1, "الاسم الكامل مطلوب").max(225, "الاسم طويل جدًا"),
     phoneNumber: z.string().regex(algerianPhoneNumberRegex, "رقم الهاتف غير صالح."),
     secondaryPhoneNumber: z
         .string()
@@ -62,8 +63,9 @@ export default function OrderForm({
     const [wilayas, setWilayas] = useState<TWilaya[]>([]);
     const [communes, setCommunes] = useState<TCity[]>([]);
     const [formData, setFormData] = useState({
-        firstName: '',
-        lastName: '',
+        // firstName: '',
+        // lastName: '',
+        fullName: '',
         phoneNumber: '',
         secondaryPhoneNumber: '',
         wilaya: '',
@@ -168,8 +170,9 @@ export default function OrderForm({
     
                 // Clear the form and reset the cart
                 setFormData({
-                    firstName: '',
-                    lastName: '',
+                    // firstName: '',
+                    // lastName: '',
+                    fullName: '',
                     phoneNumber: '',
                     secondaryPhoneNumber: '',
                     wilaya: '',
@@ -221,7 +224,7 @@ export default function OrderForm({
                     <fieldset className="mb-6">
                         <legend className="text-lg font-semibold mb-2">المعلومات الشخصية</legend>
                         <div className="grid grid-cols-2 gap-4">
-                            <InputField
+                            {/* <InputField
                                 id="first-name"
                                 label="الاسم"
                                 required
@@ -240,6 +243,16 @@ export default function OrderForm({
                                 value={formData.lastName}
                                 onChange={handleInputChange}
                                 error={errors.lastName}
+                            /> */}
+                            <InputField
+                                id="full-name"
+                                label="الاسم الكامل"
+                                required
+                                placeholder="اسمك الكامل"
+                                name="fullName"
+                                value={formData.fullName}
+                                onChange={handleInputChange}
+                                error={errors.fullName}
                             />
                             <InputField
                                 id="phone-number"

@@ -9,8 +9,9 @@ const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
 
 // Update the order schema to include the cart
 const orderSchema = z.object({
-    firstName: z.string().min(1, "الاسم مطلوب").max(225, "الاسم طويل جدًا"),
-    lastName: z.string().min(1, "اللقب مطلوب").max(225, "اللقب طويل جدًا"),
+    // firstName: z.string().min(1, "الاسم مطلوب").max(225, "الاسم طويل جدًا"),
+    // lastName: z.string().min(1, "اللقب مطلوب").max(225, "اللقب طويل جدًا"),
+    fullName: z.string().min(1, "الاسم الكامل مطلوب").max(255, "الاسم الكامل طويل جدًا"),
     phoneNumber: z.string().regex(algerianPhoneNumberRegex, "رقم الهاتف غير صالح."),
     secondaryPhoneNumber: z
         .string()
@@ -39,12 +40,13 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         console.log("🚀 ~ POST ~ body:", body)
         const validatedData = orderSchema.parse(body);
-
+        const firstName = validatedData.fullName.split(' ')[0];
+        const lastName = validatedData.fullName.split(' ').slice(1).join(' ');
         const newOrder = await db.transaction(async (tx) => {
             // Insert into `orders` table
             const insertedOrders = await tx.insert(orders).values({
-                firtName: validatedData.firstName,
-                lastName: validatedData.lastName,
+                firtName: firstName,
+                lastName,
                 phoneNumber: validatedData.phoneNumber,
                 secondaryPhoneNumber: validatedData.secondaryPhoneNumber || null,
                 wilayaCode: validatedData.wilaya,
