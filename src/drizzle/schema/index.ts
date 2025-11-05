@@ -11,6 +11,7 @@ export { productColors, productColorsRelations } from "@/drizzle/schema/product/
 export { productImages, productImageRelations } from "@/drizzle/schema/product/product-images";
 export { productBrands, productBrandRelations } from "@/drizzle/schema/product/product-brand";
 export { productSizes, productSizesRelations } from "@/drizzle/schema/product/product-sizes";
+export { wilayaTarif, wilayaTarifRelations } from "@/drizzle/schema/order/tarifs"
 export { products, productRelations } from "@/drizzle/schema/product/products";
 export { wilayas, wilayaRelations } from "@/drizzle/schema/order/wilaya"
 export { sellingPoints } from "@/drizzle/schema/store/selling-points";

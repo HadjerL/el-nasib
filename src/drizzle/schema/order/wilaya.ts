@@ -4,6 +4,7 @@ import { relations } from "drizzle-orm";
 import { cities } from "./city";
 import * as zod from "zod"
 import { orders } from "./order";
+import { wilayaTarif } from "./tarifs";
 
 export const wilayas = pgTable("wilayas", { 
     wilayaCode: varchar("wilaya_code", { length: 2 }).notNull().primaryKey(),
@@ -14,12 +15,13 @@ export const wilayas = pgTable("wilayas", {
     }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { 
         mode: "string" 
-    }).notNull().defaultNow().$onUpdate(() => new Date().toISOString())
+    }).notNull().defaultNow().$onUpdate(() => new Date().toISOString()),
 });
 
-export const wilayaRelations = relations(wilayas, ({many}) => ({
+export const wilayaRelations = relations(wilayas, ({many,one}) => ({
     cities: many(cities),
-    orders: many(orders)
+    orders: many(orders),
+    wilayaTarifs: one(wilayaTarif),
 }))
 
 export const WilayaSchema = createSelectSchema(wilayas)
@@ -30,6 +32,5 @@ export const NewWilayaSchema = createInsertSchema(wilayas).pick({
 })
 
 export type TWilaya = zod.infer<typeof WilayaSchema> 
-export type TNewWilaya = zod.infer<typeof NewWilayaSchema
->
+export type TNewWilaya = zod.infer<typeof NewWilayaSchema>
 
