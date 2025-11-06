@@ -13,7 +13,8 @@ import {
     sellingPoints,
     wilayas,
     cities,
-    users
+    users,
+    wilayaTarif
 } from "@/drizzle/schema";
 import {
     productCategorySeed,
@@ -26,9 +27,11 @@ import {
 } from "@/lib/data-placeholders";
 import { wilayat } from "@/lib/unique_wilayas";
 import { citiyat } from "@/lib/communes";
+import { tarifs } from "@/lib/tarifs"
 import { v4 as uuidv4 } from "uuid";
 import { db } from "@/drizzle/db";
 import bcrypt from 'bcryptjs';
+
 
 
 
@@ -161,8 +164,14 @@ async function seed() {
     }));
     await db.insert(productInventories).values(productInventoriesSeed).onConflictDoNothing();
     await db.insert(sellingPoints).values(sellingPointsSeed).onConflictDoNothing();
-    await db.insert(wilayas).values(wilayat)
-    await db.insert(cities).values(citiyat)
+    await db.insert(wilayas).values(wilayat);
+    await db.insert(cities).values(citiyat);
+    const convertedTarifs = tarifs.map(t => ({
+        ...t,
+        tarif: Number(t.tarif),
+        tarifStopdesk: Number(t.tarifStopdesk)
+    }));
+    await db.insert(wilayaTarif).values(convertedTarifs);
 
 
     const adminWithHashedPassword = await getAdminWithHashedPassword();

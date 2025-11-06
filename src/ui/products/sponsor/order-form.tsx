@@ -13,6 +13,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { TProductWithAll } from "@/lib/db/products";
 import { Product } from "@/lib/type";
 import SuccessModel from "@/ui/order/success-model";
+import { TNewWilayaTarif, TWilayaTarif } from "@/drizzle/schema/order/tarifs";
 
 // Define the Zod schema for validation
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
@@ -62,6 +63,12 @@ export default function OrderForm({
     const clearCart = useCartStore(state => state.clearCart)
     const [wilayas, setWilayas] = useState<TWilaya[]>([]);
     const [communes, setCommunes] = useState<TCity[]>([]);
+    const [deliveryFees, setDeliveryFees] = useState<TNewWilayaTarif>({
+        wilayaCode: '',
+        tarif: 0,
+        tarifStopdesk: 0,
+    });
+    console.log("🚀 ~ OrderForm ~ deliveryFees:", deliveryFees)
     const [formData, setFormData] = useState({
         // firstName: '',
         // lastName: '',
@@ -78,6 +85,7 @@ export default function OrderForm({
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isLoadingWilayas, setIsLoadingWilayas] = useState(false);
     const [isLoadingCities, setIsLoadingCities] = useState(false);
+    const [isLoadingDeliveryFees, setIsLoadingDeliveryFees] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showSuccessModal, setShowSuccessModal] = useState(false);
 
@@ -98,7 +106,7 @@ export default function OrderForm({
                 console.log(data);
             } catch (error) {
                 console.error("Error fetching wilayas:", error);
-                alert("تعذر تحميل قائمة الولايات. يرجى المحاولة لاحقًا.");
+                toast.error("تعذر تحميل قائمة الولايات. يرجى المحاولة لاحقًا.");
             } finally {
                 setIsLoadingWilayas(false);
             }
@@ -119,6 +127,22 @@ export default function OrderForm({
             toast.error("تعذر تحميل قائمة البلديات. يرجى المحاولة لاحقًا.")
         } finally {
             setIsLoadingCities(false);
+        }
+        try{
+            setIsLoadingDeliveryFees(true);
+            const response = await fetch(`/api/tarifs?wilayaCode=${value}`);
+            if(!response.ok) throw new Error("Failed to fetch delivery fees.");
+            const data:TWilayaTarif = await response.json();
+            setDeliveryFees({
+                wilayaCode: data.wilayaCode,
+                tarif: data.tarif,
+                tarifStopdesk: data.tarifStopdesk,
+            });
+        } catch (error) {
+            console.error("Error fetching delivery fees:", error);
+            toast.error("تعذر تحميل رسوم التوصيل. يرجى المحاولة لاحقًا.");
+        } finally {
+            setIsLoadingDeliveryFees(false);
         }
     };
 
@@ -374,8 +398,56 @@ export default function OrderForm({
                                 />
                         </div>
                     </fieldset>
-                    <div className="text-lg my-4">
-                        إجمالي السعر: <span className="font-semibold text-xl text-[var(--dark-red)]">{totalPrice.toLocaleString()} د.ج</span>
+                    <div className="bg-[var(--light)]/80 dark:bg-[#111827] rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <h3 className="text-lg font-semibold mb-3">ملخص الطلب</h3>
+
+                        <div className="grid grid-cols-2 gap-2 text-sm mb-2">
+                            <span className="text-gray-600">سعر الوحدة</span>
+                            <span className="text-right font-medium">{discountedPrice.toLocaleString()} د.ج</span>
+
+                            {totalDiscount > 0 && (
+                                <>
+                                    <span className="text-gray-600">الخصم</span>
+                                    <span className="text-right text-[var(--dark-red)] font-medium">-{totalDiscount}%</span>
+                                </>
+                            )}
+
+                            <span className="text-gray-600">الكمية</span>
+                            <span className="text-right font-medium">{formData.quantity}</span>
+                        </div>
+
+                        <div className="flex items-center justify-between border-t pt-3 mt-2">
+                            <span className="text-sm font-semibold">المجموع الفرعي</span>
+                            <span className="text-lg font-bold text-[var(--dark-red)]">{totalPrice.toLocaleString()} د.ج</span>
+                        </div>
+
+                        <div className="mt-3 p-3 rounded-md bg-white/60 dark:bg-gray-900 border border-dashed">
+                            <h4 className="text-sm font-semibold mb-2">رسوم التوصيل</h4>
+
+                            {isLoadingDeliveryFees ? (
+                                <p className="text-sm text-gray-500">...جارٍ تحميل رسوم التوصيل</p>
+                            ) : !deliveryFees || !deliveryFees.wilayaCode ? (
+                                <p className="text-sm text-gray-500">اختر الولاية لمعرفة رسوم التوصيل</p>
+                            ) : (
+                                <div className="flex justify-between items-center text-sm">
+                                    <div>
+                                        <div className="text-gray-500">توصيل لباب المنزل</div>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="text-xs text-gray-500">{deliveryFees.tarif.toLocaleString()} د.ج</div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="mt-4 border-t pt-3 flex items-center justify-between">
+                            <span className="text-base font-semibold">المجموع النهائي</span>
+                            <span className="text-xl font-bold text-[var(--dark-red)]">
+                                {isLoadingDeliveryFees || !deliveryFees.wilayaCode
+                                    ? `${totalPrice.toLocaleString()} د.ج`
+                                    : `${(totalPrice + deliveryFees.tarif).toLocaleString()} د.ج`}
+                            </span>
+                        </div>
                     </div>
                     <button
                         type="submit"
