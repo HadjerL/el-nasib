@@ -6,7 +6,6 @@ import OrderProducts from "./order-products";
 import { Suspense } from "react";
 import OrderProductsSkeleton from "./order-products-skelton";
 import { db } from "@/drizzle/db";
-import { wilayaTarif } from "@/drizzle/schema";
 
 export default async function OrderCard(props:{
     order: TOrder
