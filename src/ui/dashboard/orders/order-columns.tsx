@@ -8,7 +8,6 @@ import { FaTrash } from "react-icons/fa"
 import { toast } from "react-toastify"
 import { deleteOrderWithId } from "@/lib/actions"
 import StatusPopup from "./status-popup"
-import { useEffect, useState } from "react"
 import PriceCell from "./price-cell"
 
 
