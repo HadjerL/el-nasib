@@ -62,11 +62,11 @@ export function extractDbError(error: unknown): string {
 
 export function formatCurrency(value: number): string {
   if (value >= 1_000_000_000) {
-    return `${(value / 1_000_000_000).toFixed(1)}b`; // Billion (e.g., 1.5b)
+    return `${(value / 1_000_000_000).toFixed(1)}b DZD`; // Billion (e.g., 1.5b)
   } else if (value >= 1_000_000) {
-    return `${(value / 1_000_000).toFixed(1)}m`; // Million (e.g., 2.3m)
+    return `${(value / 1_000_000).toFixed(1)}m DZD`; // Million (e.g., 2.3m)
   } else if (value >= 1_000) {
-    return `${(value / 1_000).toFixed(1)}k`; // Thousand (e.g., 5.7k)
+    return `${(value / 1_000).toFixed(1)}k DZD`; // Thousand (e.g., 5.7k)
   }
   return value.toString(); // Less than 1k (e.g., 500)
 }

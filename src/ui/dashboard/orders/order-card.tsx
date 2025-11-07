@@ -5,8 +5,10 @@ import OrderStatus from "./status";
 import OrderProducts from "./order-products";
 import { Suspense } from "react";
 import OrderProductsSkeleton from "./order-products-skelton";
+import { db } from "@/drizzle/db";
+import { wilayaTarif } from "@/drizzle/schema";
 
-export default function OrderCard(props:{
+export default async function OrderCard(props:{
     order: TOrder
 }){
     const { order } = props;
@@ -38,11 +40,18 @@ export default function OrderCard(props:{
             thumbnail: thumbnail || "",
         }
     })
+    const deliveryFee = await db.query.wilayaTarif.findFirst({
+        where: (wilayaTarif, { eq }) => eq(wilayaTarif.wilayaCode, order.wilaya.wilayaCode)
+    })
+
+    const tarif = deliveryFee ? deliveryFee.tarif : 0;  
+
     const totalPrice = initialSelectedProduct.reduce((acc, product) => {
         const discount = product.discountPercentage || 0;
         const discountedPrice = product.price - (product.price * discount) / 100;
         return acc + discountedPrice * product.quantity;
-    }, 0);
+    }, 0) + tarif;
+
 
     return(
         <Card className="p-0 overflow-hidden h-full w-full">
@@ -63,7 +72,7 @@ export default function OrderCard(props:{
                     <div className="w-full">
                         <h3 className="mb-6 font-semibold">Produits:</h3>
                         <Suspense fallback={<OrderProductsSkeleton/>}>
-                            <OrderProducts cart={initialSelectedProduct}/>
+                            <OrderProducts cart={initialSelectedProduct} tarif={tarif}/>
                         </Suspense>
                     </div>
                     {

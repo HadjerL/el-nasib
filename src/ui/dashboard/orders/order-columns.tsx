@@ -8,6 +8,7 @@ import { FaTrash } from "react-icons/fa"
 import { toast } from "react-toastify"
 import { deleteOrderWithId } from "@/lib/actions"
 import StatusPopup from "./status-popup"
+import { useEffect, useState } from "react"
 
 
 export const columns: ColumnDef<TOrder>[] = [
@@ -93,11 +94,23 @@ export const columns: ColumnDef<TOrder>[] = [
             const order = row.original
             const totalPrice = order.ordersToProducts.reduce((acc, orderRelation) => {
                 const productPrice = orderRelation.product?.price || 0
-                const qunatity = orderRelation.quantity || 0
-                return acc + productPrice * qunatity
+                const quantity = orderRelation.quantity || 0
+                return acc + productPrice * quantity
             }, 0)
+
+            const [tarif, setTarif] = useState(0)
+
+            useEffect(() => {
+                async function fetchTarif() {
+                    const res = await fetch(`/api/tarifs?wilayaCode=${order.wilayaCode}`)
+                    const data = await res.json()
+                    setTarif(data.tarif || 0)
+                }
+                fetchTarif()
+            }, [order.wilayaCode])
+
             return (
-                <p className="font-semibold">{totalPrice}</p>
+                <p className="font-semibold">{totalPrice + tarif}</p>
             )
         },
     },

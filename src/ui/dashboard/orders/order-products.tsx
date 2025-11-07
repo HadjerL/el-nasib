@@ -3,8 +3,9 @@ import Image from "next/image";
 
 export default function OrderProducts(props: {
     cart: Product[],
+    tarif?: number,
 }){
-    const {cart} =props
+    const {cart, tarif} =props
     return(
         <div className="w-full grid gap-2 space-y-6 rounded-lg">
             {
@@ -43,12 +44,14 @@ export default function OrderProducts(props: {
                                     <div>
                                         <p><span className="text-gray-600">Prix unité: </span><span className="text-[var(--dark-red)]"><del>{selectedProduct.price} DZD</del></span></p>
                                         <p><span className="text-gray-600">Prix unité(avec remise): </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD</p>
+                                        {/* <p><span className="text-gray-600">Prix de livraison: </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD</p> */}
                                         <p><span className="text-gray-600">Prix: </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD &times; {selectedProduct.quantity} = {(selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100) * (selectedProduct?.quantity || 0)} DZD</p>
                                     </div>
                                 ): (
                                     <div>
                                         <p><span className="text-gray-600">Prix unité: </span>{selectedProduct.price} DZD</p>
-                                        <p><span className="text-gray-600">Prix: </span>{selectedProduct.price} DZD &times; {selectedProduct.quantity} = {selectedProduct.price * (selectedProduct?.quantity || 0)} DZD</p>
+                                        {tarif != null && (<p><span className="text-gray-600">Prix livraison: </span>{tarif} DZD</p>)}
+                                        <p><span className="text-gray-600">Prix: </span>{selectedProduct.price} DZD &times; {selectedProduct.quantity} + {(tarif ?? 0)} DZD = {selectedProduct.price * (selectedProduct?.quantity || 0) + (tarif ?? 0)} DZD</p>
                                     </div>
                                 )}
                             </div>

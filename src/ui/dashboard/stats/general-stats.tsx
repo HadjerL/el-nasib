@@ -48,10 +48,18 @@ export default async function StatCardsGrid(){
                 <h1 className="font-semibold text-2xl">Aperçu général</h1>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <GeneralStatCard title="Commandes Totales" Icon={TbInvoice} stat={totalOrders.toString()}/>
-                <GeneralStatCard title="Revenu Total" Icon={MdAttachMoney} stat={formattedRevenue}/>
-                <GeneralStatCard title="Panier Moyen (AOV)" Icon={MdOutlineNearbyOff} stat={formattedAov.toString()}/>
-                <GeneralStatCard title="Clients" Icon={FaRegUser} stat={uniqueUsersCount.toString()}/>
+                <div title={`Total commandes: ${totalOrders} — Nombre total de commandes archivées`}>
+                    <GeneralStatCard title="Commandes Totales" Icon={TbInvoice} stat={totalOrders.toString()}/>
+                </div>
+                <div title={`Total revenu: ${totalRevenue} — Revenu total brut`}>
+                    <GeneralStatCard title="Revenu Total" Icon={MdAttachMoney} stat={formattedRevenue}/>
+                </div>
+                <div title={`Panier moyen (AOV): ${formattedAov} — Valeur moyenne par commande (calculé en divisant le revenu total par le nombre total de commandes)`}>
+                    <GeneralStatCard title="Panier Moyen (AOV)" Icon={MdOutlineNearbyOff} stat={formattedAov.toString()}/>
+                </div>
+                <div title={`Clients: ${uniqueUsersCount} — Nombre total de clients uniques`}>
+                    <GeneralStatCard title="Clients" Icon={FaRegUser} stat={uniqueUsersCount.toString()}/>
+                </div>
             </div>
             <div>
                 <h2>Commandes</h2>
