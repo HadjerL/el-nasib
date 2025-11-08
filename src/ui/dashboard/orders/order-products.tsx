@@ -44,8 +44,8 @@ export default function OrderProducts(props: {
                                     <div>
                                         <p><span className="text-gray-600">Prix unité: </span><span className="text-[var(--dark-red)]"><del>{selectedProduct.price} DZD</del></span></p>
                                         <p><span className="text-gray-600">Prix unité(avec remise): </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD</p>
-                                        {/* <p><span className="text-gray-600">Prix de livraison: </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD</p> */}
-                                        <p><span className="text-gray-600">Prix: </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD &times; {selectedProduct.quantity} = {(selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100) * (selectedProduct?.quantity || 0)} DZD</p>
+                                        {tarif != null && (<p><span className="text-gray-600">Prix livraison: </span>{tarif} DZD</p>)}
+                                        <p><span className="text-gray-600">Prix: </span>{selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100} DZD &times; {selectedProduct.quantity} + {tarif} DZD = {(selectedProduct.price - (selectedProduct.price * selectedProduct.discountPercentage) / 100) * (selectedProduct?.quantity || 0) + (tarif ?? 0)} DZD</p>
                                     </div>
                                 ): (
                                     <div>

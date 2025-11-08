@@ -234,6 +234,20 @@ export default function OrderForm({
 
     const totalPrice = discountedPrice * formData.quantity;
 
+    const handleQuantityIncrease = () => {
+        setFormData((prevData) => ({
+            ...prevData,
+            quantity: prevData.quantity + 1,
+        }));
+    }
+
+    const handleQuantityDecrease = () => {
+        setFormData((prevData) => ({
+            ...prevData,
+            quantity: Math.max(1, prevData.quantity - 1),
+        }));
+    }
+
     return (
         <div className="">
             <ToastContainer />
@@ -248,26 +262,6 @@ export default function OrderForm({
                     <fieldset className="mb-6">
                         <legend className="text-lg font-semibold mb-2">المعلومات الشخصية</legend>
                         <div className="grid grid-cols-2 gap-4">
-                            {/* <InputField
-                                id="first-name"
-                                label="الاسم"
-                                required
-                                placeholder="اسمك"
-                                name="firstName"
-                                value={formData.firstName}
-                                onChange={handleInputChange}
-                                error={errors.firstName}
-                            />
-                            <InputField
-                                id="last-name"
-                                label="اللقب"
-                                required
-                                placeholder="لقبك"
-                                name="lastName"
-                                value={formData.lastName}
-                                onChange={handleInputChange}
-                                error={errors.lastName}
-                            /> */}
                             <InputField
                                 id="full-name"
                                 label="الاسم الكامل"
@@ -379,6 +373,16 @@ export default function OrderForm({
                                     />
                                 )
                             }
+                            <div className="flex flex-row gap-1 items-center justify-center w-full">
+                                <button
+                                    onClick={handleQuantityDecrease}
+                                    className=" 
+                                        text-2xl font-thin cursor-pointer border text-center 
+                                        max-w-8 min-w-8 bg-[var(--text)]/10 text-[var(--text)]/80
+                                        border-[var(--text)]/70 mt-3 py-1 rounded sm:max-w-12 sm:min-w-12
+                                    "
+                                    type="button"
+                                >-</button>
                                 <InputField
                                     id="quantity"
                                     label="الكمية"
@@ -396,6 +400,16 @@ export default function OrderForm({
                                     type="number"
                                     
                                 />
+                                <button 
+                                    onClick={handleQuantityIncrease}
+                                    className="
+                                        text-2xl font-thin cursor-pointer border text-center 
+                                        max-w-8 min-w-8 bg-[var(--text)]/10 text-[var(--text)]/80
+                                        border-[var(--text)]/70 mt-3 py-1 rounded sm:max-w-12 sm:min-w-12
+                                    "
+                                    type="button"
+                                >+</button>
+                            </div>
                         </div>
                     </fieldset>
                     <div className="bg-[var(--light)]/80 dark:bg-[#111827] rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-sm">
