@@ -131,8 +131,11 @@ export default function OrderForm({
         try{
             setIsLoadingDeliveryFees(true);
             const response = await fetch(`/api/tarifs?wilayaCode=${value}`);
-            if(!response.ok) throw new Error("Failed to fetch delivery fees.");
-            const data:TWilayaTarif = await response.json();
+            if(!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error + " || status: " + response.status || "Failed to fetch delivery fees.");
+            }
+            const data:TWilayaTarif = (await response.json()).data;
             setDeliveryFees({
                 wilayaCode: data.wilayaCode,
                 tarif: data.tarif,
@@ -140,7 +143,7 @@ export default function OrderForm({
             });
         } catch (error) {
             console.error("Error fetching delivery fees:", error);
-            toast.error("تعذر تحميل رسوم التوصيل. يرجى المحاولة لاحقًا.");
+            toast.error(`تعذر تحميل رسوم التوصيل. يرجى المحاولة لاحقًا. ${error}`);
         } finally {
             setIsLoadingDeliveryFees(false);
         }
@@ -431,7 +434,7 @@ export default function OrderForm({
                         </div>
 
                         <div className="flex items-center justify-between border-t pt-3 mt-2">
-                            <span className="text-sm font-semibold">المجموع الفرعي</span>
+                            <span className="text-sm font-semibold">المجموع الفرعي <span className="text-sm font-light">(بدون رسوم التوصيل)</span></span>
                             <span className="text-lg font-bold text-[var(--dark-red)]">{totalPrice.toLocaleString()} د.ج</span>
                         </div>
 
@@ -455,7 +458,7 @@ export default function OrderForm({
                         </div>
 
                         <div className="mt-4 border-t pt-3 flex items-center justify-between">
-                            <span className="text-base font-semibold">المجموع النهائي</span>
+                            <span className="text-base font-semibold">المجموع النهائي <span className="text-sm font-light">(مع رسوم التوصيل)</span></span>
                             <span className="text-xl font-bold text-[var(--dark-red)]">
                                 {isLoadingDeliveryFees || !deliveryFees.wilayaCode
                                     ? `${totalPrice.toLocaleString()} د.ج`
