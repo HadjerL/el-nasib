@@ -4,6 +4,8 @@ import { MdPhotoSizeSelectSmall } from "react-icons/md";
 import { TbShoppingBagDiscount } from "react-icons/tb";
 import { HiOutlineColorSwatch } from "react-icons/hi";
 import { IoPricetagsOutline } from "react-icons/io5";
+import { TbTruckDelivery } from "react-icons/tb";
+// import { CiDeliveryTruck } from "react-icons/ci";
 import { IoShirtOutline } from "react-icons/io5";
 import { BiCategoryAlt } from "react-icons/bi";
 import { Home, 
@@ -24,73 +26,73 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { logout } from "@/lib/actions";
 import { usePathname } from 'next/navigation';
+import { logout } from "@/lib/actions";
+import Image from "next/image";
 
 
 const items = [
   {
-    title: "Accueil", 
+    title: "Tableau de bord",
     url: "/managingCenter/dashboard",
     icon: Home,
   },
   {
-    title: "Admins", 
+    title: "Administrateurs",
     url: "/managingCenter/dashboard/admins",
     icon: MdOutlineAdminPanelSettings,
   },
   {
-    title: "Utilisateurs", 
+    title: "Utilisateurs",
     url: "/managingCenter/dashboard/users",
     icon: FaRegUser,
   },
   {
-    title: "Produits", 
+    title: "Produits",
     url: "/managingCenter/dashboard/products",
     icon: IoShirtOutline,
   },
   {
-    title: "Commandes", 
+    title: "Tarifs de livraison",
+    url: "/managingCenter/dashboard/tarifs",
+    icon: TbTruckDelivery,
+  },
+  {
+    title: "Commandes",
     url: "/managingCenter/dashboard/orders",
     icon: TbInvoice,
   },
   {
-    title: "Catégories", 
+    title: "Catégories",
     url: "/managingCenter/dashboard/categories",
     icon: BiCategoryAlt,
   },
   {
-    title: "Marques", 
+    title: "Marques",
     url: "/managingCenter/dashboard/brands",
     icon: IoPricetagsOutline,
   },
   {
-    title: "Couleurs", 
+    title: "Couleurs",
     url: "/managingCenter/dashboard/colors",
     icon: HiOutlineColorSwatch,
   },
   {
-    title: "Tailles", 
+    title: "Groupes de tailles",
     url: "/managingCenter/dashboard/size-groups",
     icon: MdPhotoSizeSelectSmall,
   },
   {
-    title: "Promotions", 
+    title: "Promotions",
     url: "/managingCenter/dashboard/discounts",
     icon: TbShoppingBagDiscount,
   },
   {
-    title: "Points de vente", 
+    title: "Points de vente",
     url: "/managingCenter/dashboard/selling-points",
     icon: FaStore,
   },
-  // {
-  //   title: "Paramètres", 
-  //   url: "#",
-  //   icon: Settings,
-  // },
 ];
 
 type SessionPayload = {

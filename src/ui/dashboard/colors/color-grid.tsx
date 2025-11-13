@@ -1,8 +1,8 @@
-import { db } from "@/drizzle/db"
-import { TProductColor } from "@/drizzle/schema/product/product-colors";
-import ColorCards from "./color-cards";
 import { Suspense } from "react";
-import ColorSkeleton from "./color-skeleton";
+import { TProductColor } from "@/drizzle/schema/product/product-colors";
+import ColorSkeleton from "@/ui/dashboard/colors/color-skeleton";
+import ColorCards from "@/ui/dashboard/colors/color-cards";
+import { db } from "@/drizzle/db"
 
 export default async function ColorGrid(props:{
     query: string,

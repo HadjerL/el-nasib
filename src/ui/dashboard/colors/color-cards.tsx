@@ -1,5 +1,5 @@
 import { TProductColor } from "@/drizzle/schema/product/product-colors";
-import ColorCard from "./color-card";
+import ColorCard from "@/ui/dashboard/colors/color-card";
 
 export default function ColorCards({
     colors,

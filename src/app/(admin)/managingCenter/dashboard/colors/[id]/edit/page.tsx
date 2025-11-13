@@ -22,7 +22,7 @@ export default async function page(props: {
                     },
                     {
                         label: 'Modifier une couleur',
-                        href: '/managingCenter/dashboard/colors/edit',
+                        href: `/managingCenter/dashboard/colors/${id}/edit`,
                         active: true,
                     }
                 ]}/>

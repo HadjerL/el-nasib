@@ -2,7 +2,7 @@ import{ pgTable, uuid, integer, timestamp, varchar } from "drizzle-orm/pg-core";
 import { createSelectSchema, createInsertSchema } from "drizzle-zod";
 import * as zod from "zod"
 import { relations } from "drizzle-orm";
-import { wilayas } from "./wilaya";
+import { wilayas, WilayaSchema } from "./wilaya";
 
 export const wilayaTarif = pgTable("wilaya_tarifs", {
     id: uuid("id").defaultRandom().primaryKey(),
@@ -26,10 +26,12 @@ export const wilayaTarifRelations = relations(wilayaTarif, ({one}) => ({
 
 export const WilayaTarifSchema = createSelectSchema(wilayaTarif);
 export const NewWilayaTarifSchema = createInsertSchema(wilayaTarif).pick({
-    wilayaCode: true,
+    // wilayaCode: true,
     tarif: true,
-    tarifStopdesk: true
+    // tarifStopdesk: true
 });
 
-export type TWilayaTarif = zod.infer<typeof WilayaTarifSchema>;
+export type TWilayaTarif = zod.infer<typeof WilayaTarifSchema>&{
+    wilaya: zod.infer<typeof WilayaSchema>
+};
 export type TNewWilayaTarif = zod.infer<typeof NewWilayaTarifSchema>;
