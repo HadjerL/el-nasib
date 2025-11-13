@@ -1,4 +1,4 @@
-import { CreateButton } from "@/ui/dashboard/common/buttons";
+// import { CreateButton } from "@/ui/dashboard/common/buttons";
 import Search from "@/ui/dashboard/common/search";
 import TarifGrid from "@/ui/dashboard/tarifs/tarif.grid";
 import { Metadata } from "next";

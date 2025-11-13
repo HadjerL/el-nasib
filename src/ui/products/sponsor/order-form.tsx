@@ -63,11 +63,7 @@ export default function OrderForm({
     const clearCart = useCartStore(state => state.clearCart)
     const [wilayas, setWilayas] = useState<TWilaya[]>([]);
     const [communes, setCommunes] = useState<TCity[]>([]);
-    const [deliveryFees, setDeliveryFees] = useState<TNewWilayaTarif>({
-        wilayaCode: '',
-        tarif: 0,
-        tarifStopdesk: 0,
-    });
+    const [deliveryFees, setDeliveryFees] = useState<TWilayaTarif>({} as TWilayaTarif);
     console.log("🚀 ~ OrderForm ~ deliveryFees:", deliveryFees)
     const [formData, setFormData] = useState({
         // firstName: '',
@@ -136,11 +132,7 @@ export default function OrderForm({
                 throw new Error(error.error + " || status: " + response.status || "Failed to fetch delivery fees.");
             }
             const data:TWilayaTarif = (await response.json()).data;
-            setDeliveryFees({
-                wilayaCode: data.wilayaCode,
-                tarif: data.tarif,
-                tarifStopdesk: data.tarifStopdesk,
-            });
+            setDeliveryFees({...data});
         } catch (error) {
             console.error("Error fetching delivery fees:", error);
             toast.error(`تعذر تحميل رسوم التوصيل. يرجى المحاولة لاحقًا. ${error}`);

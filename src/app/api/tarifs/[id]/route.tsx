@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { db } from '@/drizzle/db';
 import { eq } from 'drizzle-orm';
 import { NewWilayaTarifSchema, wilayaTarif } from '@/drizzle/schema/order/tarifs';
-import { productColors } from '@/drizzle/schema/product/product-colors';
 
 export async function PUT(
     request: Request,
