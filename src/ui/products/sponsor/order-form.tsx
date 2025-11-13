@@ -13,7 +13,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { TProductWithAll } from "@/lib/db/products";
 import { Product } from "@/lib/type";
 import SuccessModel from "@/ui/order/success-model";
-import { TNewWilayaTarif, TWilayaTarif } from "@/drizzle/schema/order/tarifs";
+import { TWilayaTarif } from "@/drizzle/schema/order/tarifs";
 
 // Define the Zod schema for validation
 const algerianPhoneNumberRegex = /^(?:\+213|0)(5|6|7)\d{8}$/;
