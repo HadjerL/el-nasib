@@ -108,7 +108,7 @@ export function DashboardSideBar({ session }: { session?: SessionPayload | null 
   const pathname = usePathname();
   
   const filteredItems = items.filter(item => {
-    if (item.title === "Accueil" || item.title === "Admins") {
+    if (item.title === "Administrateurs" || item.title === "Tableau de bord") {
       return session?.role === "Admin";
     }
     return true;
