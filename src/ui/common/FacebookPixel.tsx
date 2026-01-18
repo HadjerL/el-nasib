@@ -11,8 +11,8 @@ function PixelEvents() {
     const searchParams = useSearchParams();
 
     useEffect(() => {
-        if (window.fbq && FB_PIXEL_ID) {
-        window.fbq("track", "PageView");
+        if (typeof window.fbq === 'function') {
+            window.fbq("track", "PageView");
         }
     }, [pathname, searchParams]);
 
@@ -36,7 +36,7 @@ export default function FacebookPixel() {
                     n.queue=[];t=b.createElement(e);t.async=!0;
                     t.src=v;s=b.getElementsByTagName(e)[0];
                     s.parentNode.insertBefore(t,s)}(window, document,'script',
-                    'https://connect.facebook.net');
+                    'https://connect.facebook.net'); 
                     fbq('init', '${FB_PIXEL_ID}');
                     fbq('track', 'PageView');
                 `,
@@ -47,10 +47,11 @@ export default function FacebookPixel() {
             </Suspense>
             <noscript>
                 <img
-                height="1"
-                width="1"
-                style={{ display: "none" }}
-                src={`https://www.facebook.com{FB_PIXEL_ID}&ev=PageView&noscript=1`}
+                    height="1"
+                    width="1"
+                    style={{ display: "none" }}
+                    src={`https://www.facebook.com{FB_PIXEL_ID}&ev=PageView&noscript=1`}
+                    alt=""
                 />
             </noscript>
         </>
