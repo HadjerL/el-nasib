@@ -3,7 +3,9 @@ import Footer from '@/ui/home/footer'
 import NavBar from '@/ui/home/nav-bar'
 import { Noto_Kufi_Arabic } from 'next/font/google'
 import type { Metadata } from 'next'
-import FBPixel from '@/ui/common/FacebookPixel'
+// import FBPixel from '@/ui/common/FacebookPixel'
+import dynamic from 'next/dynamic';
+const FacebookPixel = dynamic(import('@/ui/common/FacebookPixel'));
 
 const notoKufiArabic = Noto_Kufi_Arabic({
     weight: ['400', '700'],
@@ -56,7 +58,7 @@ export default function ClientLayout({
                 {/* Place children where you want to render a page or nested layout */}
                 <main className='overflow-clip'>{children}</main>
                 <Footer/>
-                <FBPixel />
+                <FacebookPixel />
             </body>
         </html>
     )
