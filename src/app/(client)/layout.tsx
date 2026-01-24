@@ -4,6 +4,7 @@ import NavBar from '@/ui/home/nav-bar'
 import { Noto_Kufi_Arabic } from 'next/font/google'
 import type { Metadata } from 'next'
 import FacebookPixel from '@/ui/common/FacebookPixel'
+import FBPixel from '@/ui/common/FacebookPixel'
 
 const notoKufiArabic = Noto_Kufi_Arabic({
     weight: ['400', '700'],
@@ -50,15 +51,13 @@ export default function ClientLayout({
 }) {
     return (
         <html lang="ar" dir="rtl" className={`${notoKufiArabic.className}`}>
-            <head>
-                <FacebookPixel />
-            </head>
             <body className='max-w-screen overflow-x-hidden'>    
                 {/* Layout UI */}
                 <NavBar/>
                 {/* Place children where you want to render a page or nested layout */}
                 <main className='overflow-clip'>{children}</main>
                 <Footer/>
+                <FBPixel />
             </body>
         </html>
     )

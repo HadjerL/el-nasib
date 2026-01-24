@@ -3,11 +3,6 @@ export {};
 
 declare global {
     interface Window {
-        fbq: (
-            type: string, 
-            action: string, 
-            params?: Record<string, unknown>
-        ) => void;
-        _fbq: any; 
+        fbq:Function;
     }
 }
