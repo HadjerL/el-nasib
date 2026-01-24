@@ -1,4 +1,4 @@
-const PIXEL_ID = window.FB_PIXEL_ID;
+const PIXEL_ID = document.currentScript.getAttribute("data-pixel-id");
 
 function initializeFacebookPixel(f, b, e, v, n, t, s) {
     if (f.fbq) return;
@@ -24,8 +24,4 @@ initializeFacebookPixel(
     "https://connect.facebook.net/en_US/fbevents.js",
 );
 
-if (PIXEL_ID) {
-    window.fbq("init", PIXEL_ID);
-} else {
-    console.error("Meta Pixel Error: PIXEL_ID is missing from window.");
-}
+window.fbq("init", PIXEL_ID);
