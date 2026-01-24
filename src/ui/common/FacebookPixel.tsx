@@ -13,8 +13,6 @@ const FBPixel = ({ eventId }: FBProps) => {
     const [loaded, setLoaded] = useState(false);
     const pathname = usePathname();
 
-    const id = eventId || pixel.FB_PIXEL_ID;
-
     useEffect(() => {
         if (!loaded) return;
 
@@ -23,14 +21,12 @@ const FBPixel = ({ eventId }: FBProps) => {
 
     return (
         <div>
-            <Script id="fb-pixel-config" strategy="beforeInteractive">
-                {`window.FB_PIXEL_ID = "${id}";`}
-            </Script>
             <Script
                 id="fb-pixel"
                 src="/scripts/pixel.js"
                 strategy="afterInteractive"
                 onLoad={() => setLoaded(true)}
+                data-pixel-id={eventId ? eventId : '861705993371015'}
             />
         </div>
     );
