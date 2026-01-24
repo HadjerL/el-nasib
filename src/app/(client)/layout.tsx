@@ -3,7 +3,6 @@ import Footer from '@/ui/home/footer'
 import NavBar from '@/ui/home/nav-bar'
 import { Noto_Kufi_Arabic } from 'next/font/google'
 import type { Metadata } from 'next'
-import FacebookPixel from '@/ui/common/FacebookPixel'
 import FBPixel from '@/ui/common/FacebookPixel'
 
 const notoKufiArabic = Noto_Kufi_Arabic({
